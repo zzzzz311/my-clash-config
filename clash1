@@ -149,19 +149,7 @@ proxy-providers:
     override:
       udp: true
       additional-prefix: 'H |'          
-  Airport9:
-    url: "https://raw.githubusercontent.com/mhmdxahmd/mafly/refs/heads/main/MAfly1/HTTPandSocks5-live/httpsocks5node.yaml"
-    type: http
-    interval: 3600
-    path: ./proxy_providers/Airport9.yaml
-    health-check:
-      enable: true
-      url: https://www.gstatic.com/generate_204
-      interval: 300
-      proxy: DIRECT
-    override:
-      udp: true
-      additional-prefix: 'I |'  
+ 
 
 
 
