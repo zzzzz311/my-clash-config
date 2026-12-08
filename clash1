@@ -137,8 +137,7 @@ proxy-providers:
       udp: true
       additional-prefix: 'G |'           #自己仓库
   Airport8:
-    url: "https://gh-proxy.org/https://gist.githubusercontent.com/LancelotRar/941c5aec32833697b8e9077839e05f55/raw/liqun-ch-subs-o4mohmjv-2026-12-03.age"
-    age-secret-key: 'AGE-SECRET-KEY-1TJGVWCLAZN3L25V45WLYWU7EMN5UEUH0PUJCF0JQQVN2J20GLP4Q6KDURC'
+    url: "https://my.sskw.me/s/2dd0b1903ec5953ca28d17c74b09c4a9"
     type: http
     interval: 3600
     path: ./proxy_providers/Airport8.yaml
@@ -149,7 +148,7 @@ proxy-providers:
       proxy: DIRECT
     override:
       udp: true
-      additional-prefix: 'H |'           #利群
+      additional-prefix: 'H |'          
 
 
 
