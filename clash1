@@ -149,19 +149,7 @@ proxy-providers:
     override:
       udp: true
       additional-prefix: 'H |'          
-   Airport9:
-    url: "https://gh-proxy.com/raw.githubusercontent.com/ssrsub/ssr/master/clash.yaml"
-    type: http
-    interval: 3600
-    path: ./proxy_providers/Airport9.yaml
-    health-check:
-      enable: true
-      url: https://www.gstatic.com/generate_204
-      interval: 300
-      proxy: DIRECT
-    override:
-      udp: true
-      additional-prefix: 'I |'   
+
 
 
 
