@@ -282,7 +282,10 @@ dns:
     'doh.pub': ['1.12.12.12', '120.53.53.53']
     'dns.cloudflare.com': ['1.1.1.1', '1.0.0.1']
     'dns.google': ['8.8.8.8', '8.8.4.4']
-
+    '+.mcdn.bilivideo.com': ['0.0.0.0']
+    '+.mcdn.bilivideo.cn': ['0.0.0.0']
+    '+.edge.mountaintoys.cn': ['0.0.0.0']
+   '+.h2.smtcdns.net': ['0.0.0.0']
 
  
   # 主 DNS 服务器列表（用于实际域名解析）
