@@ -39,6 +39,10 @@ Anchor_PH: &Anchor_PH '^(?i)(?=.*(🇵🇭|菲律宾|PH|Philippines|Manila|马�
 Anchor_AU: &Anchor_AU '^(?i)(?=.*(澳洲|澳大利亚|悉尼|墨尔本|布里斯班|AU|Australia)).*$'
 
 
+# 节点订阅
+# 将 “订阅链接” 与 “机场名” 替换为所用机场信息； 订阅条数不够可新增，注意开头缩进，不同条数前方 “机场名” 不能重复； 末尾的 “机场名” 作用为每个节点添加机场名称前缀，可自定义。
+#proxy-providers:
+#  机场名: {<<: *Anchor_PR, url: '订阅链接', override: {additional-prefix: '[机场名] '}}
 
 #========= 订阅链接 ========#
 proxy-providers:
@@ -133,7 +137,32 @@ proxy-providers:
     override:
       udp: true
       additional-prefix: 'G |'           #自己仓库
-
+  Airport8:
+    url: "https://api.xn--9kqv4zdq7a.com/s/269708a245def59585f19a7b5c8a27d3"
+    type: http
+    interval: 3600
+    path: ./proxy_providers/Airport8.yaml
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 300
+      proxy: DIRECT
+    override:
+      udp: true
+      additional-prefix: 'H |'          
+  Airport9:
+    url: "https://gh-proxy.com/raw.githubusercontent.com/ssrsub/ssr/master/clash.yaml"
+    type: http
+    interval: 3600
+    path: ./proxy_providers/Airport9.yaml
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 300
+      proxy: DIRECT
+    override:
+      udp: true
+      additional-prefix: 'I |'  
 
 
 
