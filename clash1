@@ -137,7 +137,7 @@ proxy-providers:
       udp: true
       additional-prefix: 'G |'           #自己仓库
   Airport8:
-    url: "https://api.xn--9kqv4zdq7a.com/s/269708a245def59585f19a7b5c8a27d3"
+    url: "https://new.xinghang.vip/s/1012664b55fc9183cee4839831b57b92"
     type: http
     interval: 3600
     path: ./proxy_providers/Airport8.yaml
