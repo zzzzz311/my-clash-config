@@ -137,7 +137,7 @@ proxy-providers:
       udp: true
       additional-prefix: 'G |'           #自己仓库
   Airport8:
-    url: "https://my.sskw.me/s/2dd0b1903ec5953ca28d17c74b09c4a9"
+    url: "https://api.xn--9kqv4zdq7a.com/s/269708a245def59585f19a7b5c8a27d3"
     type: http
     interval: 3600
     path: ./proxy_providers/Airport8.yaml
@@ -166,83 +166,60 @@ proxy-providers:
 
 
     #exclude-filter: '(?i)(导航网址|距离下次重置|剩余流量|套餐到期|网址导航|官网|订阅|到期|剩余|重置|免费|试用|应急|群|返利|循环|请不要|请|ping|不要|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|选择|剩余|公益|发布|DIZTNA|通路|登录|禁止|定时|渠道|牢记|永久|余额|阁下|本站|刷新|导航|⚠️|Expire|http|com|\bSign\b|\bLogin\b|\bRegister\b|\bHelp\b|\bFAQ\b)'
-
-#========= 全局配置 ========#
-mode: rule      # 工作模式  rule（规则模式）/ global（全局模式）/ direct（直连模式）
-redir-mode: tproxy
-log-level: warning        # 日志级别  silent（静默）/ error（错误）/ warning（警告）/ info（信息）/ debug（调试）
-ipv6: false              # 开启 IPv6 支持
-etag-support: true         
-disable-keep-alive: false       # 开启长连接
-find-process-mode: always        # 进程匹配模式    
-global-client-fingerprint: chrome
-unified-delay: true              # 开启统一延迟 (计算 HTTP 响应时间)
-tcp-concurrent: true            # 开启 TCP 并发连接
-inbound-tfo: true
-inbound-mptcp: false
-udp-fallback-policy: slowest
-allow-lan: true              # 局域连接  是否允许局域网设备连接
-keep-alive-idle: 300         # TCP 空闲等待 
-keep-alive-interval: 30            # TCP 保活间隔
-bind-address: "*"           # 监听接口  监听的网络接口（* 表示所有接口）
-
-# 认证配置
-authentication: ["meta:88888888"]   # 账号:密码 (连接代理时需要验证)
-
-skip-auth-prefixes: ["127.0.0.1/8", "::1/128"]    # 免密 IP 段 (局域网内免输密码)
-lan-allowed-ips: ["0.0.0.0/0", "::/0"]
-lan-disallowed-ips: []
-global-ua: "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36"
-profile: {store-selected: true, store-fake-ip: true, tracing: true, reload-config-on-change: true, keep-alive-interval: 300}
-ntp: {enable: true, server: time.apple.com, port: 123, interval: 30, dialer-proxy: "", write-to-system: false}
-
-
-# 实验性功能
-external-controller-cors:               
-  allow-origins: ["*"]
-  allow-private-network: true          
-
-# 管理面板配置
-external-controller: 127.0.0.1:9092        # API 监听端口 (面板连接端口) 面板地址
-secret: "88888888"          # API 密钥 (面板连接密码) 面板密码 （留空表示不启用）
-external-ui: './ui'       # 面板安装目录
-external-ui-name: zashboard   # 面板名称
-external-ui-url: 'https://github.com/Zephyruso/zashboard/releases/latest/download/dist.zip'  
-
-
-# 代理节点: 可以将自己的节点放在这里
-# proxies:
-#   - name: "[SS] domain"
-#     type: ss
-#     server: abaosd.jasidofnbasdfij.com
-#     port: 443
-#     cipher: chacha20-ietf-poly1305
-#     password: 4nggcF
-#     udp: true
-
-
-
-
-#========= tun设置 ========#
+# ══ 基础配置 ══
+mode: rule                                                                # 工作模式  rule（规则模式）/ global（全局模式）/ direct（直连模式）
+ipv6: false                                                                # 网络协议  是否启用 IPv6 支持
+mixed-port: 7893                                                          # 监听端口  HTTP + SOCKS5 混合代理端口
+allow-lan: true                                                           # 局域连接  是否允许局域网设备连接
+bind-address: "*"                                                         # 监听接口  监听的网络接口（* 表示所有接口）
+log-level: warning                                                        # 日志级别  silent（静默）/ error（错误）/ warning（警告）/ info（信息）/ debug（调试）
+unified-delay: true                                                       # 统一延迟  减少节点延迟抖动
+tcp-concurrent: true                                                      # 并发连接  提升多任务性能
+global-ua: clash.meta                                                     # 用户代理  全局默认UA
+profile: {store-selected: true, store-fake-ip: true}                      # 保存选择  记住选择的节点和策略组、Fake-IP 映射
+# ══ 管理面板 ══
+external-ui-url: https://github.com/Zephyruso/zashboard/releases/latest/download/dist.zip
+external-controller: 0.0.0.0:9090                                         # 面板地址
+external-ui-name: zashboard                                               # 面板名称
+external-ui: ui                                                           # 面板目录
+secret: ""                                                                # 面板密码
+# ══ TUN配置 ══
 tun:
-  enable: true                                   # 开启 TUN 模式
-  device: mihomo
-  stack: mixed                                  ## 协议栈：mixed (混合) / system / gvisor / mips
-  mtu: 1500
-  inet4-address: [172.18.0.1/30]
-  inet6-address: [fdfe:dcba:9876::1/126]
-  strict-route: true                          # DNS 劫持 (强制接管设备 DNS 查询)
-  dns-hijack: ["any:53", "tcp://any:53"]       # 劫持所有 UDP 53    # 劫持所有 TCP 53
-  auto-route: true                            # 自动设置全局路由，可以自动将全局流量路由进入 tun 网卡
-  auto-redirect: true                        # 自动配置 iptables 重定向
-  auto-detect-interface: true   # 自动选择流量出口接口，多出口网卡同时连接的设备建议手动指定出口网卡
-  gso: true
-  gso-max-size: 65536
-  endpoint-independent-nat: true        # 独立 NAT (Full Cone)，优化游戏/P2P
-  udp-timeout: 60
-  disable-icmp-forwarding: true        
-  route-exclude-address-set: ["rule-set:cn-ip", "rule-set:private-ip"]         #绕过大陆 匹配大陆IP-CIDR（流量不进入代理）  # 绕过局域网内网流量
-  route-exclude-cidr: ["192.168.0.0/16", "10.0.0.0/8", "172.16.0.0/12"]  
+  enable: true                                                            # 网卡模式  是否启用 TUN 虚拟网卡模式  
+  stack: mixed                                                            # 协议类型  网络栈：mixed（混合）/ system（系统栈）/ gvisor（用户态栈）/ mips（Mihomo IP 栈）
+  strict-route: true                                                      # 路由模式  严格路由模式
+  auto-route: true                                                        # 自动路由  自动添加系统路由表      （仅内核模式有效）
+  auto-redirect: true                                                     # 自动定向  自动将流量重定向至 TUN  （仅内核模式有效）
+  auto-detect-interface: true                                             # 自动出口  自动识别默认出口网络接口 （仅内核模式有效）
+  endpoint-independent-nat: true                                          # 端点无关  NAT（提高 NAT 类型兼容性，适用于 P2P 和游戏）
+  dns-hijack: ["any:53", "tcp://any:53"]                                  # 劫持请求  劫持所有 UDP/TCP 53 端口的 DNS 请求
+  route-exclude-address-set: [bps_cn_ip]                                  # 绕过大陆  中国大陆直连/绕过代理（仅支持 Linux）
+# ══ 嗅探功能 ══
+sniffer:
+  enable: true                                                            # 启用嗅探  提升分流准确性
+  parse-pure-ip: true                                                     # 反向解析  解析纯 IP 连接（尝试反向解析获得域名）
+  force-dns-mapping: true                                                 # 强制映射  DNS 映射（对纯 IP 连接尝试 DNS 映射）
+  override-destination: false                                             # 成功解析  使用嗅探到的域名覆盖原始目标地址
+  sniff:
+    QUIC: {ports: [443]}                                                  # 嗅探参数  QUIC 协议流量（HTTP/3 常用端口）
+    TLS:  {ports: [443, 8443]}                                            # 嗅探参数  HTTPS（TLS）常用及备用端口
+    HTTP: {ports: [80, 8080-8880], override-destination: true}            # 嗅探参数  HTTP 及常见 Web / 代理端口段
+  force-domain:
+    - "+.tiktok.com"                                                      # 强制嗅探  TikTok 流媒体
+    - "+.netflix.com"                                                     # 强制嗅探  Netflix 主域名
+    - "+.nflxvideo.net"                                                   # 强制嗅探  Netflix CDN
+    - "+.amazonaws.com"                                                   # 强制嗅探  AWS 云服务
+    - "+.media.dssott.com"                                                # 强制嗅探  Disney+ 流媒体
+  skip-domain:
+    - "+.mi.com"                                                          # 跳过嗅探  小米相关服务
+    - "+.xiaomi.com"                                                      # 跳过嗅探  小米官方服务
+    - "+.miwifi.com"                                                      # 跳过嗅探  小米网络服务
+    - "+.oray.com"                                                        # 跳过嗅探  花生壳服务
+    - "+.sunlogin.net"                                                    # 跳过嗅探  向日葵远程控制
+    - "+.push.apple.com"                                                  # 跳过嗅探  苹果推送服
+
+
+
 
 #========= 数据库 ========#
 geodata-mode: true             # 数据分流  使用数据集进行规则与分流匹配
@@ -351,18 +328,6 @@ dns:
 
 
 
-# 嗅探功能
-sniffer:
-  enable: true                        # 启用嗅探  提升分流准确性
-  force-dns-mapping: true             # 对 redir-host 类型识别的流量进行强制嗅探
-  parse-pure-ip: true                # 对所有未获取到域名的流量进行强制嗅探
-   # 嗅探协议配置
-  sniff: {HTTP: {ports: [80, 8080-8880], override-destination: true}, TLS: {ports: [443, 8443]}, QUIC: {ports: [443, 8443]}}
-  # 强制进行嗅探的域名
-  force-domain: ["+.cloudflare.net","+.akamaized.net","+.akamai.net","+.fastly.net","+.cloudfront.net","+.googlevideo.com","+.googlecdn.com","+.ytimg.com","+.youtube.com","+.netflix.com","+.instagram.com","+.tiktokcdn.com","+.tiktokv.com","+.douyin.com","+.douyincdn.com","+.telegram.org","+.t.me","+.tdesktop.com","+.cdn-telegram.org","+.telegram-cdn.org","+.cdn.telegram.org"]  
-  # 跳过嗅探的域名
-  skip-domain: ["localhost","+.lan","+.local","+.arpa","+.invalid","+.test","+.pvp.net","+.riotgames.com","openai.*","+.openai.*","rule-set:Alibaba","rule-set:Tencent","rule-set:cn-domain","rule-set:private","rule-set:games-cn"]
-  skip-src-address: ["127.0.0.0/8","10.0.0.0/8","172.16.0.0/12","192.168.0.0/16","::1/128","fc00::/7","fe80::/10"]
 
 
 # ※※※※※※※※※※※※※※※ 代理策略组 ※※※※※※※※※※※※※※※
@@ -1269,6 +1234,7 @@ rule-providers:
     path: ./ruleset/cn.mrs
     interval: 86543
   cn-ip: {<<: *mrs-ipcidr, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/cn.mrs",path: ./ruleset/ip-cn.mrs}
+  bps_cn_ip:                {<<: *Anchor_IP, url: "https://raw.githubusercontent.com/Seven1echo/Yaml/refs/heads/main/rules/Seven1_Bypass_China.mrs"}
 
   
 global-interval: 300   
