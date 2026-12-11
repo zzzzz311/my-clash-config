@@ -749,7 +749,7 @@ rule-providers:
     type: http
     behavior: domain
     format: mrs
-    url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/tiktok.mrs'
+    url: 'https://magicrule.pages.dev/data/_shared/artifacts/TikTok_domain-mrs_48fd44c890a0784e.mrs'
     path: ./ruleset/meta-tiktok.mrs
     interval: 85753
   Twitter:
