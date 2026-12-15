@@ -656,6 +656,7 @@ rules:
   - RULE-SET,xiaohongshu,☁️小红书
   - RULE-SET,Alibaba,🧬阿里腾讯
   - RULE-SET,Tencent,🧬阿里腾讯
+  - RULE-SET,AliPay,🧬阿里腾讯
   - RULE-SET,WeChat,🧬阿里腾讯
   - RULE-SET,WeChat_ip,🧬阿里腾讯,no-resolve
 # --- 通用代理/国内直连兜底 --- # (以下规则用于兜底：非中国网站走代理，中国大陆网站和 IP 走直连)
@@ -1169,6 +1170,13 @@ rule-providers:
     interval: 85644 
   Alibaba: {<<: *mrs-domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/alibaba.mrs",path: ./ruleset/alibaba.mrs}
   Tencent: {<<: *mrs-domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/tencent.mrs",path: ./ruleset/tencent.mrs}
+  AliPay:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Mihomo/AliPay.yaml"
+    path: ./ruleset/lanxu-AliPay.yaml
+    interval: 86400
   WeChat:
     type: http
     behavior: domain
