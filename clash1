@@ -658,7 +658,6 @@ rules:
   - RULE-SET,Tencent,🧬阿里腾讯
   - RULE-SET,AliPay,🧬阿里腾讯
   - RULE-SET,WeChat,🧬阿里腾讯
-  - RULE-SET,WeChat_ip,🧬阿里腾讯,no-resolve
 # --- 通用代理/国内直连兜底 --- # (以下规则用于兜底：非中国网站走代理，中国大陆网站和 IP 走直连)
   - RULE-SET,private,🎯直连              # 局域网域名直连 (路由后台/NAS)
   - RULE-SET,private_ip,🎯直连,no-resolve
@@ -1184,13 +1183,7 @@ rule-providers:
     url: 'https://magicrule.pages.dev/data/_shared/artifacts/WeChat_domain-mrs_e4f0d5e2ea0d27de.mrs'
     path: ./ruleset/WeChat.mrs
     interval: 85644  
-  WeChat_ip:
-    type: http
-    behavior: ipcidr
-    format: mrs
-    url: 'https://magicrule.pages.dev/data/_shared/artifacts/WeChat_ipcidr_33b1ab1405c6502c.yaml'
-    path: ./ruleset/WeChat_ip.mrs
-    interval: 85644   
+
   private: {<<: *mrs-domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/private.mrs",path: ./ruleset/private.mrs}
   private_ip:
     type: http
