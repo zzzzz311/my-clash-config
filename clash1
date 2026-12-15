@@ -692,6 +692,7 @@ rules:
   - DOMAIN-SUFFIX,officecdn.microsoft.com,🎯直连
   - DOMAIN-SUFFIX,officecdn.microsoft.com.edgesuite.net,🎯直连     #Office 办公软件（如 Word、Excel、365）的安装和更新文件下载源。
   - RULE-SET,geolocation-cn,🎯直连 
+  - RULE-SET,lanxu-ChinaIPs,🎯直连
   - RULE-SET,cn,🎯直连    # 中国大陆 IP (重要兜底规则)
   - RULE-SET,cn-ip,🎯直连,no-resolve      # 中国大陆 IP (重要兜底规则)
   
@@ -1263,6 +1264,13 @@ rule-providers:
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/geolocation-cn.mrs'
     path: ./ruleset/geolocation-cn.mrs
     interval: 86543
+  lanxu-ChinaIPs:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Mihomo/ChinaIPs.yaml"
+    path: ./ruleset/lanxu-ChinaIPs.yaml
+    interval: 86400
   cn:
     type: http
     behavior: domain
