@@ -50,11 +50,11 @@ Anchor_AU: &Anchor_AU '^(?i)(?=.*(澳洲|澳大利亚|悉尼|墨尔本|布里斯
 
 #========= 订阅链接 ========#
 proxy-providers:
-  Airport3:
-    url: "https://raw.githubusercontent.com/zhangkaiitugithub/passcro/main/meta.yaml"
+  Airport1:
+    url: "https://stymei.445569.xyz"
     type: http
     interval: 3600
-    path: ./proxy_providers/Airport3.yaml
+    path: ./proxy_providers/Airport1.yaml
     health-check:
       enable: true
       url: https://www.gstatic.com/generate_204
@@ -62,73 +62,7 @@ proxy-providers:
       proxy: DIRECT
     override:
       udp: true
-      additional-prefix: 'C |'  
-
-  Airport5:
-    url: "https://gh-proxy.org/https://raw.githubusercontent.com/snakem982/proxypool/main/source/clash-meta-2.yaml"
-    type: http
-    interval: 3600
-    path: ./proxy_providers/Airport5.yaml
-    health-check:
-      enable: true
-      url: https://www.gstatic.com/generate_204
-      interval: 300
-      proxy: DIRECT
-    override:
-      udp: true
-      additional-prefix: 'E |'     
-  Airport6:
-    url: "https://clashnode.github.io/uploads/2026/11/0-20261117.yaml"
-    type: http
-    interval: 3600
-    path: ./proxy_providers/Airport6.yaml
-    health-check:
-      enable: true
-      url: https://www.gstatic.com/generate_204
-      interval: 300
-      proxy: DIRECT
-    override:
-      udp: true
-      additional-prefix: 'F |' 
-  Airport7:
-    url: "https://raw.githubusercontent.com/zzzzz311/my-clash-config/refs/heads/main/liqun"
-    type: http
-    interval: 3600
-    path: ./proxy_providers/Airport7.yaml
-    health-check:
-      enable: true
-      url: https://www.gstatic.com/generate_204
-      interval: 300
-      proxy: DIRECT
-    override:
-      udp: true
-      additional-prefix: 'G |'           #自己仓库
-  Airport8:
-    url: "https://sunmiao4458.github.io/free-proxy-airport/clash.yaml"
-    type: http
-    interval: 3600
-    path: ./proxy_providers/Airport8.yaml
-    health-check:
-      enable: true
-      url: https://www.gstatic.com/generate_204
-      interval: 300
-      proxy: DIRECT
-    override:
-      udp: true
-      additional-prefix: 'H |'          
-  Airport9:
-    url: "https://gh-proxy.com/raw.githubusercontent.com/ssrsub/ssr/master/clash.yaml"
-    type: http
-    interval: 3600
-    path: ./proxy_providers/Airport9.yaml
-    health-check:
-      enable: true
-      url: https://www.gstatic.com/generate_204
-      interval: 300
-      proxy: DIRECT
-    override:
-      udp: true
-      additional-prefix: 'I |'  
+      additional-prefix: 'A |'  
 
 
 
