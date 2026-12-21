@@ -127,7 +127,7 @@ proxy-providers:
       proxy: DIRECT
     override:
       udp: true
-      additional-prefix: 'F |'
+      additional-prefix: 'F |'   #利群
 
 
 
