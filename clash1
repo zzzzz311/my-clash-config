@@ -142,8 +142,7 @@ proxy-providers:
       udp: true
       additional-prefix: 'G |'           #自己仓库
   Airport8:
-    url: "https://gh-proxy.org/https://gist.githubusercontent.com/LancelotRar/941c5aec32833697b8e9077839e05f55/raw/liqun-ch-subs-uj7hw8h6-expires-2026-12-24.age"
-    age-secret-key: 'AGE-SECRET-KEY-10UDTZ8K952FJAU4H3YMMS5877ACHMMNSU336AEL63AD0YYJTME2S79TR6U'    
+    url: "https://node.zyfx6.com/clash?token=af1e78b087384a7f"  
     type: http
     interval: 3600
     path: ./proxy_providers/Airport8.yaml
