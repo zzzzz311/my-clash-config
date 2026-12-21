@@ -89,8 +89,32 @@ proxy-providers:
     override:
       udp: true
       additional-prefix: 'C |'
-
-
+  Airport4:
+    url: "https://raw.githubusercontent.com/zhangkaiitugithub/passcro/main/speednodes.yaml"
+    type: http
+    interval: 3600
+    path: ./proxy_providers/Airport4.yaml
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 300
+      proxy: DIRECT
+    override:
+      udp: true
+      additional-prefix: 'D |'
+  Airport5:
+    url: "https://raw.githubusercontent.com/hello-world-1989/cn-news/main/clash-free.yaml"
+    type: http
+    interval: 3600
+    path: ./proxy_providers/Airport5.yaml
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 300
+      proxy: DIRECT
+    override:
+      udp: true
+      additional-prefix: 'E |'
 
 
 
