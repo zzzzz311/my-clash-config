@@ -66,7 +66,7 @@ proxy-providers:
       skip-cert-verify: true      
    Airport2:
     url: "https://clash-sub-4bu.pages.dev/clash.yaml"
-    proxy: DIRECT    
+    proxy: "🎯直连"    
     type: http
     interval: 3600
     path: ./proxy_providers/Airport2.yaml
