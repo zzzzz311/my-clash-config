@@ -55,67 +55,16 @@ proxy-providers:
     type: http
     interval: 3600
     path: ./proxy_providers/Airport1.yaml
+    proxy: DIRECT
     health-check:
       enable: true
       url: https://www.gstatic.com/generate_204
       interval: 300
-      proxy: DIRECT
     override:
       udp: true
       additional-prefix: 'A |'  
-  Airport2:
-    url: "https://clash-sub-4bu.pages.dev/clash.yaml"
-    type: http
-    interval: 3600
-    path: ./proxy_providers/Airport2.yaml
-    health-check:
-      enable: true
-      url: https://www.gstatic.com/generate_204
-      interval: 300
-      proxy: DIRECT
-    override:
-      udp: true
-      additional-prefix: 'B |'
-  Airport3:
-    url: "https://gh-proxy.com/raw.githubusercontent.com/ssrsub/ssr/master/clash.yaml"
-    type: http
-    interval: 3600
-    path: ./proxy_providers/Airport3.yaml
-    health-check:
-      enable: true
-      url: https://www.gstatic.com/generate_204
-      interval: 300
-      proxy: DIRECT
-    override:
-      udp: true
-      additional-prefix: 'C |'
-  Airport4:
-    url: "https://raw.githubusercontent.com/zhangkaiitugithub/passcro/main/speednodes.yaml"
-    type: http
-    interval: 3600
-    path: ./proxy_providers/Airport4.yaml
-    health-check:
-      enable: true
-      url: https://www.gstatic.com/generate_204
-      interval: 300
-      proxy: DIRECT
-    override:
-      udp: true
-      additional-prefix: 'D |'
-  Airport5:
-    url: "https://n8rqmwv3tlodu2jk.lancelot.indevs.in/c/?token=@liqunchannel-gp-qf83x5jwvkhmzedl"
-    type: http
-    interval: 3600
-    path: ./proxy_providers/Airport5.yaml
-    health-check:
-      enable: true
-      url: https://www.gstatic.com/generate_204
-      interval: 300
-      proxy: DIRECT
-    override:
-      udp: true
-      additional-prefix: 'E |'   #利群
-
+      skip-cert-verify: true      
+ 
 
 
 
