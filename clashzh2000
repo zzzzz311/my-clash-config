@@ -52,10 +52,10 @@ Anchor_AU: &Anchor_AU '^(?i)(?=.*(澳洲|澳大利亚|悉尼|墨尔本|布里斯
 proxy-providers:
   Airport1:
     url: "https://stymei.445569.xyz"
+    proxy: DIRECT    
     type: http
     interval: 3600
     path: ./proxy_providers/Airport1.yaml
-    proxy: DIRECT
     health-check:
       enable: true
       url: https://www.gstatic.com/generate_204
@@ -64,7 +64,20 @@ proxy-providers:
       udp: true
       additional-prefix: 'A |'  
       skip-cert-verify: true      
- 
+   Airport2:
+    url: "https://clash-sub-4bu.pages.dev/clash.yaml"
+    proxy: DIRECT    
+    type: http
+    interval: 3600
+    path: ./proxy_providers/Airport2.yaml
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 300
+    override:
+      udp: true
+      additional-prefix: 'B |'  
+      skip-cert-verify: true 
 
 
 
