@@ -370,6 +370,8 @@ rules:
   - RULE-SET,domob,🛑 广告拦截                     #基础广告过滤和多盟（Domob）移动广告平台拦截。
   - RULE-SET,hijacking,🛑 广告拦截                      #防止 ISP 运营商劫持（比如你在网页右下角看到的莫名其妙的运营商小广告）。 
   - RULE-SET,acc-prerepaireasyprivacy,🛑 广告拦截  #预处理简易隐私保护。这是一个针对隐私保护规则的预修复补丁，专门拦截那些试图通过复杂脚本规避检测的隐私追踪器。  
+  - RULE-SET,category-ads,🛑 广告拦截  #预处理简易隐私保护。这是一个针对隐私保护规则的预修复补丁，专门拦截那些试图通过复杂脚本规避检测的隐私追踪器。  
+  
   - RULE-SET,Spotify,🎵Spotify       # Spotify 音乐
   - RULE-SET,Netflix,🎥Netflix       # Netflix 域名规则
   - RULE-SET,Netflix_ip,🎥Netflix,no-resolve    # Netflix IP 规则
@@ -476,10 +478,19 @@ rules:
   - RULE-SET,acc-geo-ip-asia-china,🎯直连,no-resolve #基于地理位置（Geo）的亚洲-中国域名和 IP 库 通过地理位置标签识别流量，是目前最准确的国内流量识别方式之一   
   - RULE-SET,geolocation-cn,🎯直连 
   - RULE-SET,lanxu-ChinaIPs,🎯直连  
-  - RULE-SET,cn_domain,🎯直连                                           # 国内域名
+  - RULE-SET,steam@cn,🎯直连
+  - RULE-SET,xbox@cn,🎯直连
+  - RULE-SET,apple-cn,🎯直连
+  - RULE-SET,tencent-games,🎯直连  
+  - RULE-SET,riot@cn,🎯直连      #拳头游戏中国
+  - RULE-SET,category-games@cn,🎯直连  #中国游戏
+  
+  - RULE-SET,cn,🎯直连            # 国内域名
+  - RULE-SET,cn-ip,🎯直连,no-resolve       # 国内域名
+  
   - RULE-SET,add_cn_domain,🎯直连                                        # 直连补充
   - RULE-SET,bps_cn_ip,🎯直连,no-resolve                                 # 国内IP（聚合版）
-  - MATCH,🐟漏网之鱼                                                         # 兜底规则
+  - MATCH,🐟漏网之鱼        # 兜底规则
 
 rule-anchor:
   mrs-domain: &mrs-domain {type: http, behavior: domain, interval: 86400, format: mrs}
@@ -490,6 +501,13 @@ rule-anchor:
 rule-providers: 
 # ══ 域名规则 ══
   private:           {<<: *Anchor_DN, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.mrs"}
+  private_ip:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/private.mrs'
+    path: ./ruleset/private_ip.mrs
+    interval: 85644   
   reject: {<<: *mrs-domain, url: "https://gh-proxy.com/https://raw.githubusercontent.com/SHICHUNHUI88/rules/main/geo/geosite/category-ads-all.mrs",path: ./ruleset/category-ads-all.mrs}   
   getui: {<<: *mrs-domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/getui.mrs",path: ./ruleset/geosite/getui.mrs}
   privacy: {<<: *class-yaml, url: "https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/MIUIPrivacy/MIUIPrivacy.yaml",path: ./ruleset/MIUIPrivacy.yaml}
@@ -498,6 +516,13 @@ rule-providers:
   adobeactivation: {<<: *class-yaml, url: "https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/AdobeActivation/AdobeActivation.yaml",path: ./ruleset/AdobeActivation.yaml}
   marketing: {<<: *class-yaml, url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Marketing/Marketing.yaml",path: ./ruleset/Marketing.yaml}  
   acc-unsupportvpn: {<<: *class-yaml, url: "https://fastly.jsdelivr.net/gh/Accademia/Additional_Rule_For_Clash@main/UnsupportVPN/UnsupportVPN.yaml",path: ./ruleset/UnsupportVPN.yaml}  
+  category-ads:
+    type: http
+    behavior: domain
+    format: mrs
+    url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-ads.mrs'
+    path: ./ruleset/category-ads.mrs
+    interval: 86026  
   domob: {<<: *class-yaml, url: "https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Domob/Domob.yaml",path: ./ruleset/Domob.yaml}  
   hijacking: {<<: *class-yaml, url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Hijacking/Hijacking.yaml",path: ./ruleset/Hijacking.yaml}  
   miuiprivacy: {<<: *class-yaml, url: "https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/MIUIPrivacy/MIUIPrivacy.yaml",path: ./ruleset/MIUIPrivacy.yaml}  
@@ -954,14 +979,69 @@ rule-providers:
     url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Mihomo/ChinaIPs.yaml"
     path: ./ruleset/lanxu-ChinaIPs.yaml
     interval: 86400  
-  
-  
-  
-  cn_domain:                {<<: *Anchor_DN, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs"}
+  lanxu-SteamCN:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Mihomo/SteamCN.yaml"
+    path: ./ruleset/lanxu-SteamCN.yaml
+    interval: 86400
+  steam@cn:
+    type: http
+    behavior: domain
+    format: mrs
+    url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/steam@cn.mrs'
+    path: ./ruleset/steam@cn.mrs
+    interval: 86543
+  xbox@cn:
+    type: http
+    behavior: domain
+    format: mrs
+    url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/xbox@cn.mrs'
+    path: ./ruleset/xbox@cn.mrs
+    interval: 86543  
+  apple-cn:
+    type: http
+    behavior: domain
+    format: mrs
+    url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/apple-cn.mrs'
+    path: ./ruleset/apple-cn.mrs
+    interval: 86543   
+  tencent-games:
+    type: http
+    behavior: domain
+    format: mrs
+    url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/tencent-games.mrs'
+    path: ./ruleset/tencent-games.mrs
+    interval: 86543    
+  riot@cn:
+    type: http
+    behavior: domain
+    format: mrs
+    url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/riot@cn.mrs'
+    path: ./ruleset/riot@cn.mrs
+    interval: 86543       
+  category-games@cn:
+    type: http
+    behavior: domain
+    format: mrs
+    url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-games@cn.mrs'
+    path: ./ruleset/category-games@cn.mrs
+    interval: 86543     
+    
+    
+    
+    
+  cn:
+    type: http
+    behavior: domain
+    format: mrs
+    url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/cn.mrs'
+    path: ./ruleset/cn.mrs
+    interval: 86543 
+  cn-ip:    {<<: *Anchor_IP, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/cn.mrs"}  
   add_cn_domain:            {<<: *Anchor_DN, url: "https://raw.githubusercontent.com/Seven1echo/Yaml/refs/heads/main/rules/Seven1_Direct_Domain.mrs"}
-# ══ IP规则 ══
-  private_ip:               {<<: *Anchor_IP, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/private.mrs"}
-  bps_cn_ip:                {<<: *Anchor_IP, url: "https://raw.githubusercontent.com/Seven1echo/Yaml/refs/heads/main/rules/Seven1_Bypass_China.mrs"}
+  bps_cn_ip:     {<<: *Anchor_IP, url: "https://raw.githubusercontent.com/Seven1echo/Yaml/refs/heads/main/rules/Seven1_Bypass_China.mrs"}
 
 
 global-interval: 300   
