@@ -650,7 +650,6 @@ rules:
   - RULE-SET,private,🎯直连              # 局域网域名直连 (路由后台/NAS)
   - RULE-SET,private_ip,🎯直连,no-resolve
   - RULE-SET,ChinaMedia,🎯直连
-  - RULE-SET,ChinaMedia_ip,🎯直连,no-resolve 
   - RULE-SET,GamesCN,🎯直连            # 国区游戏平台直连
   - RULE-SET,category-games@cn,🎯直连
   - RULE-SET,Bank-CN,🎯直连               # 银行客户端
