@@ -469,7 +469,6 @@ rules:
  
 #直连
   - RULE-SET,ChinaMedia,🎯直连
-  - RULE-SET,ChinaMedia_ip,🎯直连,no-resolve 
   - RULE-SET,NintendoCN,🎯直连            # 任天堂下载
   - RULE-SET,acc-chinamax,🎯直连           # 增强型中国黑名单库。  包含更细致的国内子域名，防止某些边缘流量误走代理。
   - RULE-SET,acc-aqara-cn,🎯直连            #绿米Aqara国内版智能家居规则  确保你家里的智能网关、开关等设备能顺畅连接国内服务器。 
