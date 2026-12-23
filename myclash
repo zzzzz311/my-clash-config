@@ -261,20 +261,23 @@ proxy-groups:
   - {name: "📺迪士尼",   <<: *Anchor_OP, icon:    'https://raw.githubusercontent.com/sunfing/iNg/main/Icons/GeneralIcons/Disney+.png'}   
   - {name: "📺其他TV流媒体",   <<: *Anchor_OP, icon:    'https://raw.githubusercontent.com/sunfing/iNg/main/Icons/GeneralIcons/Disney+.png'}   
   - {name: "✈️Telegram",   <<: *Anchor_OP, icon:   'https://raw.githubusercontent.com/sunfing/iNg/main/Icons/GeneralIcons/Telegram.png'}    
+  - {name: "💬国际即时通讯",   <<: *Anchor_OP, icon:     'https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/line/default.svg' } 
+  - {name: "🧠AI",   <<: *Anchor_OP, icon:     'https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/react/default.svg' } 
+  - {name: "🎮Steam",   <<: *Anchor_OP, icon:  'https://raw.githubusercontent.com/sunfing/iNg/main/Icons/GeneralIcons/Game.png'}   
+  - {name: "🎮游戏平台",   <<: *Anchor_OP, icon:  'https://raw.githubusercontent.com/sunfing/iNg/main/Icons/GeneralIcons/Game.png'} 
+  - {name: "🪐Google服务",   <<: *Anchor_OP, icon:  'https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/google/default.svg'} 
+
+  - {name:  "🐬国外网站",   <<: *Anchor_OP, icon:  'https://pub-8feead0908f649a8b94397f152fb9cba.r2.dev/github.png'} 
+  - {name:  "💶金融支付",   <<: *Anchor_OP, icon:  'https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/paypal/default.svg'} 
+  - {name:  "🧑‍💻货币",   <<: *Anchor_OP, icon:  'https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Cryptocurrency_3.png'} 
 
 
 
-
-
-  - {name: AI,           <<: *Anchor_OP, icon: https://github.com/Seven1echo/Yaml/raw/main/icons/Ai.png}
-  - {name: Google,       <<: *Anchor_OP, icon: https://github.com/Seven1echo/Yaml/raw/main/icons/Google.png}
   - {name: GitHub,       <<: *Anchor_OP, icon: https://github.com/Seven1echo/Yaml/raw/main/icons/GitHub.png}
   - {name: OneDrive,     <<: *Anchor_LD, icon: https://github.com/Seven1echo/Yaml/raw/main/icons/OneDrive.png}
   - {name: Microsoft,    <<: *Anchor_LD, icon: https://github.com/Seven1echo/Yaml/raw/main/icons/Microsoft.png}
   - {name: Apple,        <<: *Anchor_LD, icon: https://github.com/Seven1echo/Yaml/raw/main/icons/Apple.png}
-  - {name: Steam,        <<: *Anchor_OP, icon: https://github.com/Seven1echo/Yaml/raw/main/icons/Steam.png}
   - {name: PayPal,       <<: *Anchor_OP, icon: https://github.com/Seven1echo/Yaml/raw/main/icons/PayPal.png}
-  - {name: Speedtest,    <<: *Anchor_OP, icon: https://github.com/Seven1echo/Yaml/raw/main/icons/Speedtest.png}
   - {name: "🧪抖音", <<: *Anchor_dy, icon: 'https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/tiktok/dark.svg'}
   - {name: "🧸哔哩哔哩", <<: *Anchor_dy , icon: 'https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/bilibili/default.svg'}
   - {name: "☁️小红书", <<: *Anchor_dy , icon: 'https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/xiaohongshu/default.svg'}
@@ -360,8 +363,8 @@ rules:
   - DOMAIN-SUFFIX,parsec.app,DIRECT
   - DOMAIN-SUFFIX,moonlight-stream.com,DIRECT
   - DOMAIN-SUFFIX,sunshineapp.io,DIRECT  
-  - RULE-SET,private,🎯直连                                       # 私有域名
-  - RULE-SET,private_ip,🎯直连,no-resolve                                # 私有IP
+  - RULE-SET,private,🎯直连          # 私有域名
+  - RULE-SET,private_ip,🎯直连,no-resolve       # 私有IP
   - RULE-SET,Spotify,🎵Spotify       # Spotify 音乐
   - RULE-SET,Netflix,🎥Netflix       # Netflix 域名规则
   - RULE-SET,Netflix_ip,🎥Netflix,no-resolve    # Netflix IP 规则
@@ -384,26 +387,58 @@ rules:
   - RULE-SET,twitch,📺其他TV流媒体  #全球最大的游戏直播平台  
   - RULE-SET,Telegram,✈️Telegram           # Telegram 域名
   - RULE-SET,Telegram-IP,✈️Telegram,no-resolve      # Telegram IP (通话/图片)  
+  - RULE-SET,Communication,💬国际即时通讯    #国际即时通讯 (WhatsApp/Line等)
+  - RULE-SET,SocialMedia,💬国际即时通讯      # 国际社交平台
+  - RULE-SET,kakaotalk,💬国际即时通讯      # 国际社交平台
+  - RULE-SET,line,💬国际即时通讯      # 国际社交平台  
+  - RULE-SET,AI,🧠AI 
+  - RULE-SET,gemini,🧠AI 
+  - RULE-SET,openai,🧠AI  
+  - RULE-SET,Steam,🎮Steam  
+  - RULE-SET,Nintendo,🎮游戏平台           # 任天堂
+  - RULE-SET,games-!cn,🎮游戏平台          
+  - RULE-SET,GamesGlobal,🎮游戏平台  # 非中国区游戏平台走代理兜底
+  - RULE-SET,epic,🎮游戏平台        #端核心游戏商店，负责处理游戏购买、社区交互及云存档。
+  - RULE-SET,gog,🎮游戏平台           #端核心游戏商店，负责处理游戏购买、社区交互及云存档
+  - RULE-SET,playstation,🎮游戏平台   #索尼 PSN 平台（PlayStation 商店、在线联机、系统更新、游戏下载等）
+  - RULE-SET,nintendo,🎮游戏平台   #任天堂 Nintendo 平台（Switch eShop 商店、任天堂 Online 联机、系统更新等）
+  - RULE-SET,xbox,🎮游戏平台   #微软 Xbox 平台（Xbox Live、Game Pass 服务、微软游戏商店下载等）
+  - RULE-SET,rockstar,🎮游戏平台    #负责《英雄联盟》、《无畏契约》（Valorant）以及《激斗峡谷》的国际服连接。
+  - RULE-SET,riot,🎮游戏平台    #负责《英雄联盟》、《无畏契约》（Valorant）以及《激斗峡谷》的国际服连接。
+  - RULE-SET,wildrift,🎮游戏平台   #负责《英雄联盟》、《无畏契约》（Valorant）以及《激斗峡谷》的国际服连接。
+  - RULE-SET,garena,🎮游戏平台    #东南亚主流游戏代理商，负责该地区的游戏分发
+  - RULE-SET,sony,🎮游戏平台    
+  - RULE-SET,supercell,🎮游戏平台  #负责《部落冲突》、《皇室战争》等国际服数据同步。
+  - RULE-SET,taptap-!cn,🎮游戏平台  #TapTap海外版
+  - RULE-SET,tencent@!cn,🎮游戏平台   #腾讯海外
+  - RULE-SET,category-games,🎮游戏平台  #游戏合集
+  - RULE-SET,Google,🪐Google服务                     # Google 全家桶
+  - RULE-SET,Google-IP,🪐Google服务,no-resolve  # Google IP
+  - RULE-SET,GoogleFCM,🪐Google服务          # Google 推送服务  
+  - RULE-SET,Googledrive,🪐Google服务          # 谷歌云端硬盘（Google Drive）
+  - RULE-SET,Googleearth,🪐Google服务          #谷歌地球（Google Earth）
+  - RULE-SET,Googlesearch,🪐Google服务          #谷歌搜索（Google Search）相关域名。  
+  - RULE-SET,category-porn,🐬国外网站    #18  
+  - RULE-SET,visa,💶金融支付             # 维萨卡组织，处理全球信用卡的清算
+  - RULE-SET,stripe,💶金融支付           # 全球最大的线上支付处理商之一。
+  - RULE-SET,paypal,💶金融支付           # 全球通用的第三方支付工具。
+  - RULE-SET,acc-vf-wise,💶金融支付       # 跨境汇款神器（原 TransferWise）。
+  - RULE-SET,hsbc,💶金融支付               # 汇丰银行
+  - RULE-SET,category-bank-jp,💶金融支付    #日本的银行及支付相关服务。  
+  - RULE-SET,Crypto,🧑‍💻货币                   # Bybit 等虚拟货币
+  - RULE-SET,cryptocurrency,🧑‍💻货币          #这是一个综合性的加密货币大列表，包含了除币安外，其他主流交易所（如 OKX、Bybit、Coinbase）和常见公链钱包的域名。
+  - RULE-SET,binance,🧑‍💻货币                 #把币安生态的所有分散域名和 IP 整体打包引入。
+  - RULE-SET,szkane-web3,🧑‍💻货币           #这是一些资深分流规则作者（如知名规则维护者）专门针对 Web3/Crypto 圈子整理的精细化规则集。  
   
   
   
   
-  
-  
-  - RULE-SET,games@cn_domain,🎯直连                                      # 国内游戏 
-  - RULE-SET,ai-!cn_domain,AI                                             # 国外AI
-                                  
-  - RULE-SET,google_domain,Google                                         # Google
+  - RULE-SET,games@cn_domain,🎯直连                                      # 国内游戏                
   - RULE-SET,github_domain,GitHub                                         # GitHub
   - RULE-SET,onedrive_domain,OneDrive                                     # OneDrive
   - RULE-SET,microsoft_domain,Microsoft                                   # 微软服务
   - RULE-SET,apple_domain,Apple                                           # 苹果服务
-  - RULE-SET,steam_domain,Steam                                           # Steam
   - RULE-SET,paypal_domain,PayPal                                         # PayPal
-  - RULE-SET,speedtest_domain,Speedtest                                   # Speedtest                                   # 境外代理
-  - RULE-SET,google_ip,Google,no-resolve                                  # Google
-
-
 
   - RULE-SET,loyalsoldier-greatfire,🚀节点选择
   - RULE-SET,cloudflare-ip,🚀节点选择,no-resolve
@@ -586,7 +621,166 @@ rule-providers:
     interval: 85644
 #实际作用：如果你的软路由系统或者客户端在出厂时就已经内置了一套离线规则数据库（Bundle），这行代码告诉内核：“如果一开机网络还没连通、无法从网上 url 下载时，你可以先去本地固件包的 geo/geosite/telegram.mrs 这个位置直接把离线版电报规则加载进来应急”，从而实现了零延迟开机启动，防止断网时软件报错。
   Telegram-IP: {<<: *mrs-ipcidr, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/telegram.mrs",path: ./ruleset/meta-ip-telegram.mrs}  
-  
+  Communication: {<<: *mrs-domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-communication.mrs",path: ./ruleset/category-communication.mrs}
+  SocialMedia: {<<: *mrs-domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-social-media-!cn.mrs",path: ./ruleset/category-social-media-!cn.mrs}
+  kakaotalk: {<<: *class-yaml, url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/KakaoTalk/KakaoTalk.yaml",path: ./ruleset/bm7-KakaoTalk.yaml}
+  line:
+    type: http
+    behavior: domain
+    format: mrs
+    url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/line.mrs'
+    path: ./ruleset/meta-line.mrs
+    interval: 85553
+  AI: {<<: *mrs-domain, url: "https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/domain/ai.mrs",path: ./ruleset/ai.mrs}
+  gemini:
+    type: http
+    behavior: domain
+    format: mrs
+    url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/google-gemini.mrs'
+    path: ./ruleset/meta-google-gemini.mrs
+    interval: 85553
+  openai:
+    type: http
+    behavior: domain
+    format: mrs
+    url: 'https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/openai.mrs'
+    path: ./ruleset/meta-openai.mrs
+    interval: 85553
+  Steam:
+    type: http
+    behavior: domain
+    format: mrs
+    url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/steam.mrs'
+    path: ./ruleset/steam.mrs
+    interval: 85553    
+  Nintendo:  {<<: *mrs-domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/nintendo.mrs",path: ./ruleset/nintendo.mrs}
+  games-!cn: {<<: *mrs-domain, url: "https://gh-proxy.com/https://raw.githubusercontent.com/SHICHUNHUI88/rules/main/geo/geosite/category-games-!cn.mrs",path: ./ruleset/category-games-!cn.mrs}
+  GamesGlobal: {<<: *mrs-domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-games-!cn.mrs",path: ./ruleset/category-games-!cn.mrs}
+  epic: {<<: *class-yaml, url: "https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Epic/Epic.yaml",path: ./ruleset/Epic.yaml}
+  gog: {<<: *class-yaml, url: "https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Gog/Gog.yaml",path: ./ruleset/Gog.yaml}
+  playstation: {<<: *class-yaml, url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/PlayStation/PlayStation.yaml",path: ./ruleset/PlayStation.yaml}
+  nintendo:
+    type: http
+    behavior: domain
+    format: mrs
+    url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/nintendo.mrs'
+    path: ./ruleset/nintendo.mrs
+    interval: 85644
+  xbox:
+    type: http
+    behavior: domain
+    format: mrs
+    url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/xbox.mrs'
+    path: ./ruleset/xbox.mrs
+    interval: 85644
+  rockstar: {<<: *class-yaml, url: "https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Rockstar/Rockstar.yaml",path: ./ruleset/Rockstar.yaml}
+  riot: {<<: *class-yaml, url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Riot/Riot.yaml",path: ./ruleset/Riot.yaml}
+  wildrift: {<<: *class-yaml, url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/WildRift/WildRift.yaml",path: ./ruleset/WildRift.yaml}
+  garena: {<<: *class-yaml, url: "https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Garena/Garena.yaml",path: ./ruleset/Garena.yaml}
+  sony: {<<: *class-yaml, url: "https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Sony/Sony.yaml",path: ./ruleset/Sony.yaml}
+  supercell: {<<: *class-yaml, url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Supercell/Supercell.yaml",path: ./ruleset/Supercell.yaml}
+  taptap-!cn: {<<: *mrs-domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/taptap@!cn.mrs",path: ./ruleset/taptap@!cn.mrs}
+  tencent@!cn:
+    type: http
+    behavior: domain
+    format: mrs
+    url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/tencent@!cn.mrs'
+    path: ./ruleset/tencent@!cn.mrs
+    interval: 85644
+  category-games:
+    type: http
+    behavior: domain
+    format: mrs
+    url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-games.mrs'
+    path: ./ruleset/category-games.mrs
+    interval: 85644
+  Google:
+    type: http
+    behavior: domain
+    format: mrs
+    url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/google.mrs'
+    path: ./ruleset/meta-google.mrs
+    interval: 85894  
+  Google-IP:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/google.mrs'
+    path: ./ruleset/meta-ip-google.mrs
+    interval: 85910
+  GoogleFCM:
+    type: http
+    behavior: classical
+    url: 'https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/GoogleFCM/GoogleFCM.yaml'
+    path: ./ruleset/bm7-GoogleFCM.yaml
+    interval: 89423
+  Googledrive:
+    type: http
+    behavior: classical
+    url: 'https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/GoogleDrive/GoogleDrive.yaml'
+    path: ./ruleset/bm7-GoogleDrive.yaml
+    interval: 88961
+  Googleearth:
+    type: http
+    behavior: classical
+    url: 'https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/GoogleEarth/GoogleEarth.yaml'
+    path: ./ruleset/bm7-GoogleEarth.yaml
+    interval: 88959
+  Googlesearch:
+    type: http
+    behavior: classical
+    url: 'https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/GoogleSearch/GoogleSearch.yaml'
+    path: ./ruleset/bm7-GoogleSearch.yaml
+    interval: 85942  
+  category-porn:
+    type: http
+    behavior: domain
+    format: mrs
+    url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-porn.mrs'
+    path: ./ruleset/category-porn
+    interval: 86383   
+  visa: {<<: *class-yaml, url: "https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/VISA/VISA.yaml",path: ./ruleset/bm7-VISA.yaml}
+  stripe: {<<: *class-yaml, url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Stripe/Stripe.yaml",path: ./ruleset/bm7-Stripe.yaml}
+  paypal: {<<: *class-yaml, url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/PayPal/PayPal.yaml",path: ./ruleset/bm7-PayPal.yaml}
+  acc-vf-wise: {<<: *class-yaml, url: "https://fastly.jsdelivr.net/gh/Accademia/Additional_Rule_For_Clash@main/VirtualFinance/Wise.yaml",path: ./ruleset/acc-Wise.yaml}
+  hsbc: {<<: *mrs-domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/hsbc.mrs",path: ./ruleset/hsbc.mrs}
+  category-bank-jp: {<<: *mrs-domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-bank-jp.mrs",path: ./ruleset/category-bank-jp.mrs}    
+  Crypto: {<<: *mrs-domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-cryptocurrency.mrs",path: ./ruleset/category-cryptocurrency.mrs}
+  cryptocurrency:
+    type: http
+    behavior: classical
+    url: 'https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Cryptocurrency/Cryptocurrency.yaml'
+    path: ./ruleset/bm7-Cryptocurrency.yaml
+    interval: 85594
+  binance:
+    type: http
+    behavior: classical
+    url: 'https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Binance/Binance.yaml'
+    path: ./ruleset/bm7-Binance.yaml
+    interval: 86779
+  szkane-web3:
+    type: http
+    behavior: classical
+    format: text
+    url: 'https://fastly.jsdelivr.net/gh/szkane/ClashRuleSet@main/Clash/Web3.list'
+    path: ./ruleset/szkane-web3.list
+    interval: 89879
+    
+    
+    
+    
+    
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
   
     
     
@@ -610,15 +804,11 @@ rule-providers:
   
   
   games@cn_domain:          {<<: *Anchor_DN, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-games@cn.mrs"}
-  ai-!cn_domain:            {<<: *Anchor_DN, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.mrs" }
-  google_domain:            {<<: *Anchor_DN, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google.mrs"}
   github_domain:            {<<: *Anchor_DN, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github.mrs"}
   onedrive_domain:          {<<: *Anchor_DN, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/onedrive.mrs"}
   microsoft_domain:         {<<: *Anchor_DN, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft.mrs"}
   apple_domain:             {<<: *Anchor_DN, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple.mrs"}
-  steam_domain:             {<<: *Anchor_DN, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/steam.mrs"} 
   paypal_domain:            {<<: *Anchor_DN, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/paypal.mrs"}
-  speedtest_domain:         {<<: *Anchor_DN, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-speedtest.mrs"}
   cn!_domain:               {<<: *Anchor_DN, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-!cn.mrs"}
   bytedance:
     type: http
@@ -716,5 +906,4 @@ rule-providers:
   add_cn_domain:            {<<: *Anchor_DN, url: "https://raw.githubusercontent.com/Seven1echo/Yaml/refs/heads/main/rules/Seven1_Direct_Domain.mrs"}
 # ══ IP规则 ══
   private_ip:               {<<: *Anchor_IP, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/private.mrs"}
-  google_ip:                {<<: *Anchor_IP, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/google.mrs"}
   bps_cn_ip:                {<<: *Anchor_IP, url: "https://raw.githubusercontent.com/Seven1echo/Yaml/refs/heads/main/rules/Seven1_Bypass_China.mrs"}
