@@ -71,8 +71,8 @@ proxy-providers:
   6: {<<: *Anchor_PR, url: 'https://clashnode.github.io/uploads/2026/11/0-20261117.yaml', override: {additional-prefix: 'F |'}, path: ./proxy_provider/provider6.yaml}
   #自仓
   7: {<<: *Anchor_PR, url: 'https://raw.githubusercontent.com/zzzzz311/my-clash-config/refs/heads/main/liqun', override: {additional-prefix: 'G |'}, path: ./proxy_provider/provider7.yaml}
-  8: {<<: *Anchor_PR, url: 'https://gh-proxy.com/raw.githubusercontent.com/ssrsub/ssr/master/clash.yaml', override: {additional-prefix: 'H |'}, path: ./proxy_provider/provider8.yaml}
-
+  8: {<<: *Anchor_PR, url: 'https://gh-proxy.com/raw.githubusercontent.com/ssrsub/ssr/master/clash.yaml', override: {additional-prefix: 'H |'}, path: ./proxy_provider/provider8.yaml}  
+  9: {<<: *Anchor_PR, url: 'https://node.zyfx6.com/clash?token=16346d60ee1644c8', override: {additional-prefix: 'I |'}, path: ./proxy_provider/provider9.yaml}
 
 
 
@@ -266,18 +266,12 @@ proxy-groups:
   - {name: "🎮Steam",   <<: *Anchor_OP, icon:  'https://raw.githubusercontent.com/sunfing/iNg/main/Icons/GeneralIcons/Game.png'}   
   - {name: "🎮游戏平台",   <<: *Anchor_OP, icon:  'https://raw.githubusercontent.com/sunfing/iNg/main/Icons/GeneralIcons/Game.png'} 
   - {name: "🪐Google服务",   <<: *Anchor_OP, icon:  'https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/google/default.svg'} 
-
   - {name:  "🐬国外网站",   <<: *Anchor_OP, icon:  'https://pub-8feead0908f649a8b94397f152fb9cba.r2.dev/github.png'} 
   - {name:  "💶金融支付",   <<: *Anchor_OP, icon:  'https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/paypal/default.svg'} 
   - {name:  "🧑‍💻货币",   <<: *Anchor_OP, icon:  'https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Cryptocurrency_3.png'} 
+  - {name:  "🌀微软",   <<: *Anchor_OP, icon:  'https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Microsoft.png'}   
+  - {name:  "🍎苹果",   <<: *Anchor_LD, icon:  'https://cdn.jsdelivr.net/gh/Koolson/Qure/IconSet/Color/Apple.png'} 
 
-
-
-  - {name: GitHub,       <<: *Anchor_OP, icon: https://github.com/Seven1echo/Yaml/raw/main/icons/GitHub.png}
-  - {name: OneDrive,     <<: *Anchor_LD, icon: https://github.com/Seven1echo/Yaml/raw/main/icons/OneDrive.png}
-  - {name: Microsoft,    <<: *Anchor_LD, icon: https://github.com/Seven1echo/Yaml/raw/main/icons/Microsoft.png}
-  - {name: Apple,        <<: *Anchor_LD, icon: https://github.com/Seven1echo/Yaml/raw/main/icons/Apple.png}
-  - {name: PayPal,       <<: *Anchor_OP, icon: https://github.com/Seven1echo/Yaml/raw/main/icons/PayPal.png}
   - {name: "🧪抖音", <<: *Anchor_dy, icon: 'https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/tiktok/dark.svg'}
   - {name: "🧸哔哩哔哩", <<: *Anchor_dy , icon: 'https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/bilibili/default.svg'}
   - {name: "☁️小红书", <<: *Anchor_dy , icon: 'https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/xiaohongshu/default.svg'}
@@ -365,6 +359,17 @@ rules:
   - DOMAIN-SUFFIX,sunshineapp.io,DIRECT  
   - RULE-SET,private,🎯直连          # 私有域名
   - RULE-SET,private_ip,🎯直连,no-resolve       # 私有IP
+  - RULE-SET,reject,🛑 广告拦截          
+  - RULE-SET,getui,🎯直连           #  国内个推推送服务 
+  - RULE-SET,privacy,🛑 广告拦截     # 拦截隐私追踪拦截手机、电脑软件后台偷偷上传用户数据的行为
+  - RULE-SET,advertising,🛑 广告拦截      #基础广告过滤和多盟（Domob）广告平台拦截
+  - RULE-SET,sukka-phishing,🛑 广告拦截          #拦截钓鱼网站，防止你误入盗号或诈骗页面。  
+  - RULE-SET,adobeactivation,🛑 广告拦截               #拦截 Adobe 系列软件的激活验证服务器  
+  - RULE-SET,marketing,🛑 广告拦截                       #拦截各种营销类的统计脚本，防止广告商给你画像。  
+  - RULE-SET,acc-unsupportvpn,🛑 广告拦截        #拦截某些会检测 VPN 环境并导致无法正常运行的特征流量。  
+  - RULE-SET,domob,🛑 广告拦截                     #基础广告过滤和多盟（Domob）移动广告平台拦截。
+  - RULE-SET,hijacking,🛑 广告拦截                      #防止 ISP 运营商劫持（比如你在网页右下角看到的莫名其妙的运营商小广告）。 
+  - RULE-SET,acc-prerepaireasyprivacy,🛑 广告拦截  #预处理简易隐私保护。这是一个针对隐私保护规则的预修复补丁，专门拦截那些试图通过复杂脚本规避检测的隐私追踪器。  
   - RULE-SET,Spotify,🎵Spotify       # Spotify 音乐
   - RULE-SET,Netflix,🎥Netflix       # Netflix 域名规则
   - RULE-SET,Netflix_ip,🎥Netflix,no-resolve    # Netflix IP 规则
@@ -419,6 +424,7 @@ rules:
   - RULE-SET,Googleearth,🪐Google服务          #谷歌地球（Google Earth）
   - RULE-SET,Googlesearch,🪐Google服务          #谷歌搜索（Google Search）相关域名。  
   - RULE-SET,category-porn,🐬国外网站    #18  
+  - RULE-SET,GitHub,🐬国外网站                 # GitHub
   - RULE-SET,visa,💶金融支付             # 维萨卡组织，处理全球信用卡的清算
   - RULE-SET,stripe,💶金融支付           # 全球最大的线上支付处理商之一。
   - RULE-SET,paypal,💶金融支付           # 全球通用的第三方支付工具。
@@ -429,17 +435,18 @@ rules:
   - RULE-SET,cryptocurrency,🧑‍💻货币          #这是一个综合性的加密货币大列表，包含了除币安外，其他主流交易所（如 OKX、Bybit、Coinbase）和常见公链钱包的域名。
   - RULE-SET,binance,🧑‍💻货币                 #把币安生态的所有分散域名和 IP 整体打包引入。
   - RULE-SET,szkane-web3,🧑‍💻货币           #这是一些资深分流规则作者（如知名规则维护者）专门针对 Web3/Crypto 圈子整理的精细化规则集。  
+  - RULE-SET,onedrive,🌀微软       # 微软 OneDrive 云网盘 的专属规则集
+  - RULE-SET,microsoft,🌀微软     # 微软泛官方主站与基础服务 规则集
+  - RULE-SET,microsoftedge,🌀微软  # 微软 Edge 浏览器 专属规则集
+  - RULE-SET,acc-microsoftapps,🌀微软    # 微软全家桶应用高级优化  
+  - RULE-SET,icloud,🍎苹果            # Apple 服务 (App Store/iCloud)
+  - RULE-SET,Apple,🍎苹果             
+  - RULE-SET,Applemusic,🍎苹果        # AppleMusic音乐流媒体
+  - RULE-SET,Applestore,🍎苹果        # App Store 软件商店的浏览搜索与下载
+  - RULE-SET,AppleFirmware,🍎苹果        # iOS/macOS 的系统固件更新下载  
   
   
-  
-  
-  - RULE-SET,games@cn_domain,🎯直连                                      # 国内游戏                
-  - RULE-SET,github_domain,GitHub                                         # GitHub
-  - RULE-SET,onedrive_domain,OneDrive                                     # OneDrive
-  - RULE-SET,microsoft_domain,Microsoft                                   # 微软服务
-  - RULE-SET,apple_domain,Apple                                           # 苹果服务
-  - RULE-SET,paypal_domain,PayPal                                         # PayPal
-
+  - RULE-SET,games@cn_domain,🎯直连        # 国内游戏                                                     
   - RULE-SET,loyalsoldier-greatfire,🚀节点选择
   - RULE-SET,cloudflare-ip,🚀节点选择,no-resolve
   - RULE-SET,cloudfront-ip,🚀节点选择,no-resolve
@@ -484,6 +491,18 @@ rule-anchor:
 rule-providers: 
 # ══ 域名规则 ══
   private:           {<<: *Anchor_DN, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.mrs"}
+  reject: {<<: *mrs-domain, url: "https://gh-proxy.com/https://raw.githubusercontent.com/SHICHUNHUI88/rules/main/geo/geosite/category-ads-all.mrs",path: ./ruleset/category-ads-all.mrs}   
+  getui: {<<: *mrs-domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/getui.mrs",path: ./ruleset/geosite/getui.mrs}
+  privacy: {<<: *class-yaml, url: "https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/MIUIPrivacy/MIUIPrivacy.yaml",path: ./ruleset/MIUIPrivacy.yaml}
+  advertising: {<<: *class-yaml, url: "https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Advertising/Advertising.yaml",path: ./ruleset/Advertising.yaml}
+  sukka-phishing: {<<: *Anchor_CL,url: "https://ruleset.skk.moe/Clash/domainset/reject_phishing.txt",path: ./ruleset/reject_phishing.txt}
+  adobeactivation: {<<: *class-yaml, url: "https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/AdobeActivation/AdobeActivation.yaml",path: ./ruleset/AdobeActivation.yaml}
+  marketing: {<<: *class-yaml, url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Marketing/Marketing.yaml",path: ./ruleset/Marketing.yaml}  
+  acc-unsupportvpn: {<<: *class-yaml, url: "https://fastly.jsdelivr.net/gh/Accademia/Additional_Rule_For_Clash@main/UnsupportVPN/UnsupportVPN.yaml",path: ./ruleset/UnsupportVPN.yaml}  
+  domob: {<<: *class-yaml, url: "https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Domob/Domob.yaml",path: ./ruleset/Domob.yaml}  
+  hijacking: {<<: *class-yaml, url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Hijacking/Hijacking.yaml",path: ./ruleset/Hijacking.yaml}  
+  miuiprivacy: {<<: *class-yaml, url: "https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/MIUIPrivacy/MIUIPrivacy.yaml",path: ./ruleset/MIUIPrivacy.yaml}  
+  acc-prerepaireasyprivacy: {<<: *class-yaml, url: "https://fastly.jsdelivr.net/gh/Accademia/Additional_Rule_For_Clash@main/PreRepairEasyPrivacy/PreRepairEasyPrivacy.yaml",path: ./ruleset/PreRepairEasyPrivacy.yaml}    
   Spotify:
     type: http
     behavior: domain
@@ -694,6 +713,11 @@ rule-providers:
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-games.mrs'
     path: ./ruleset/category-games.mrs
     interval: 85644
+  
+  
+  
+  
+  
   Google:
     type: http
     behavior: domain
@@ -739,6 +763,16 @@ rule-providers:
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-porn.mrs'
     path: ./ruleset/category-porn
     interval: 86383   
+  GitHub:
+    type: http
+    behavior: domain
+    format: mrs
+    url: 'https://magicrule.pages.dev/data/_shared/artifacts/GitHub_domain-mrs_e6c22fb59671e56e.mrs'
+    path: ./ruleset/meta-github.mrs
+    interval: 86383  
+  
+  
+  
   visa: {<<: *class-yaml, url: "https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/VISA/VISA.yaml",path: ./ruleset/bm7-VISA.yaml}
   stripe: {<<: *class-yaml, url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Stripe/Stripe.yaml",path: ./ruleset/bm7-Stripe.yaml}
   paypal: {<<: *class-yaml, url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/PayPal/PayPal.yaml",path: ./ruleset/bm7-PayPal.yaml}
@@ -765,6 +799,41 @@ rule-providers:
     url: 'https://fastly.jsdelivr.net/gh/szkane/ClashRuleSet@main/Clash/Web3.list'
     path: ./ruleset/szkane-web3.list
     interval: 89879
+  onedrive:
+    type: http
+    behavior: domain
+    format: mrs
+    url: 'https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/onedrive.mrs'
+    path: ./ruleset/meta-onedrive.mrs
+    interval: 86314
+  microsoft:
+    type: http
+    behavior: domain
+    format: mrs
+    url: 'https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/microsoft.mrs'
+    path: ./ruleset/meta-microsoft.mrs
+    interval: 86308
+  microsoftedge:
+    type: http
+    behavior: classical
+    url: 'https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/MicrosoftEdge/MicrosoftEdge.yaml'
+    path: ./ruleset/bm7-microsoftedge.yaml
+    interval: 89155
+  acc-microsoftapps:
+    type: http
+    behavior: classical
+    url: 'https://fastly.jsdelivr.net/gh/Accademia/Additional_Rule_For_Clash@main/MicrosoftAPPs/MicrosoftAPPs.yaml'
+    path: ./ruleset/acc-microsoftapps.yaml
+    interval: 90160
+  icloud: {<<: *mrs-domain, url: "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/icloud.mrs",path: ./ruleset/icloud.mrs}
+  Apple: {<<: *mrs-domain, url: "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/apple.mrs",path: ./ruleset/apple.mrs}
+  Applemusic: {<<: *class-yaml, url: "https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/AppleMusic/AppleMusic.yaml",path: ./ruleset/AppleMusic.yaml}
+  Applestore: {<<: *class-yaml, url: "https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/AppStore/AppStore.yaml",path: ./ruleset/AppStore.yaml}
+  AppleFirmware: {<<: *class-yaml, url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/AppleFirmware/AppleFirmware.yaml",path: ./ruleset/AppleFirmware.yaml}    
+    
+    
+    
+    
     
     
     
@@ -804,11 +873,6 @@ rule-providers:
   
   
   games@cn_domain:          {<<: *Anchor_DN, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-games@cn.mrs"}
-  github_domain:            {<<: *Anchor_DN, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github.mrs"}
-  onedrive_domain:          {<<: *Anchor_DN, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/onedrive.mrs"}
-  microsoft_domain:         {<<: *Anchor_DN, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft.mrs"}
-  apple_domain:             {<<: *Anchor_DN, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple.mrs"}
-  paypal_domain:            {<<: *Anchor_DN, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/paypal.mrs"}
   cn!_domain:               {<<: *Anchor_DN, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-!cn.mrs"}
   bytedance:
     type: http
@@ -907,3 +971,17 @@ rule-providers:
 # ══ IP规则 ══
   private_ip:               {<<: *Anchor_IP, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/private.mrs"}
   bps_cn_ip:                {<<: *Anchor_IP, url: "https://raw.githubusercontent.com/Seven1echo/Yaml/refs/heads/main/rules/Seven1_Bypass_China.mrs"}
+
+
+global-interval: 300   
+health-check:
+  enable: true
+  url: https://www.gstatic.com/generate_204
+  fallback:
+    - https://www.apple.com/library/test/success.html
+    - https://cp.cloudflare.com/generate_204
+    - http://connect.rom.miui.com/generate_204
+
+experimental:
+  quic-go-disable-ecn: true
+  clash-api: true
