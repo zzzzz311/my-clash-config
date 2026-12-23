@@ -743,11 +743,11 @@ rule-providers:
     interval: 85941
   TikTok:
     type: http
-    behavior: domain
-    format: mrs
-    url: 'https://magicrule.pages.dev/data/_shared/artifacts/TikTok_domain-mrs_48fd44c890a0784e.mrs'
-    path: ./ruleset/meta-tiktok.mrs
-    interval: 85753
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Mihomo/TikTok.yaml"
+    path: ./ruleset/lanxu-TikTok.yaml
+    interval: 86400
   Twitter:
     type: http
     behavior: domain
@@ -1027,11 +1027,11 @@ rule-providers:
     interval: 90452  
   GitHub:
     type: http
-    behavior: domain
-    format: mrs
-    url: 'https://magicrule.pages.dev/data/_shared/artifacts/GitHub_domain-mrs_e6c22fb59671e56e.mrs'
-    path: ./ruleset/meta-github.mrs
-    interval: 86383
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Mihomo/GitHub.yaml"
+    path: ./ruleset/lanxu-GitHub.yaml
+    interval: 86400
   adobe:
     type: http
     behavior: classical
@@ -1183,18 +1183,11 @@ rule-providers:
     interval: 85644 
   ChinaMedia:
     type: http
-    behavior: domain
-    format: mrs
-    url: 'https://magicrule.pages.dev/data/_shared/artifacts/ChinaMedia_domain-mrs_7becab6a3ca337ba.mrs'
-    path: ./ruleset/ChinaMedia.mrs
-    interval: 85644 
-  ChinaMedia_ip:
-    type: http
-    behavior: ipcidr
-    format: mrs
-    url: 'https://magicrule.pages.dev/data/_shared/artifacts/ChinaMedia_ipcidr-mrs_e5a00ec31eaa1bd7.mrs'
-    path: ./ruleset/ChinaMedia_ip.mrs
-    interval: 85644   
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Mihomo/ChinaMedia.yaml"
+    path: ./ruleset/lanxu-ChinaMedia.yaml
+    interval: 86400 
   
   
   GamesCN: {<<: *mrs-domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-games-cn.mrs",path:./ruleset/category-games-cn.mrs}
