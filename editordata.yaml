@@ -375,7 +375,6 @@ rules:
   - RULE-SET,hijacking,🛑 广告拦截                      #防止 ISP 运营商劫持（比如你在网页右下角看到的莫名其妙的运营商小广告）。 
   - RULE-SET,acc-prerepaireasyprivacy,🛑 广告拦截  #预处理简易隐私保护。这是一个针对隐私保护规则的预修复补丁，专门拦截那些试图通过复杂脚本规避检测的隐私追踪器。  
   - RULE-SET,category-ads,🛑 广告拦截  #预处理简易隐私保护。这是一个针对隐私保护规则的预修复补丁，专门拦截那些试图通过复杂脚本规避检测的隐私追踪器。  
-  
   - RULE-SET,Spotify,🎵Spotify       # Spotify 音乐
   - RULE-SET,Netflix,🎥Netflix       # Netflix 域名规则
   - RULE-SET,Netflix_ip,🎥Netflix,no-resolve    # Netflix IP 规则
@@ -471,8 +470,6 @@ rules:
   - RULE-SET,Tencent,🧬阿里腾讯
   - RULE-SET,AliPay,🧬阿里腾讯
   - RULE-SET,WeChat,🧬阿里腾讯  
-  
- 
 #直连
   - RULE-SET,ChinaMedia,🎯直连
   - RULE-SET,NintendoCN,🎯直连            # 任天堂下载
@@ -491,7 +488,6 @@ rules:
   
   - RULE-SET,cn,🎯直连            # 国内域名
   - RULE-SET,cn-ip,🎯直连,no-resolve       # 国内域名
-  
   - RULE-SET,add_cn_domain,🎯直连                                        # 直连补充
   - RULE-SET,bps_cn_ip,🎯直连,no-resolve                                 # 国内IP（聚合版）
   - MATCH,🐟漏网之鱼        # 兜底规则
@@ -504,14 +500,15 @@ rule-anchor:
 
 rule-providers: 
 # ══ 域名规则 ══
-  private:           {<<: *Anchor_DN, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.mrs"}
+  private:           {<<: *Anchor_DN, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.mrs'  ,path: './ruleset/category-ads.mrs'}
   private_ip:
     type: http
     behavior: ipcidr
     format: mrs
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/private.mrs'
-    path: ./ruleset/private_ip.mrs
-    interval: 85644   
+    path: './ruleset/private_ip.mrs'
+    interval: 85644  
+    path-in-bundle: 'geo/geosite/private_ip.mrs'     
   reject: {<<: *mrs-domain, url: "https://gh-proxy.com/https://raw.githubusercontent.com/SHICHUNHUI88/rules/main/geo/geosite/category-ads-all.mrs",path: ./ruleset/category-ads-all.mrs}   
   getui: {<<: *mrs-domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/getui.mrs",path: ./ruleset/geosite/getui.mrs}
   privacy: {<<: *class-yaml, url: "https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/MIUIPrivacy/MIUIPrivacy.yaml",path: ./ruleset/MIUIPrivacy.yaml}
@@ -525,8 +522,9 @@ rule-providers:
     behavior: domain
     format: mrs
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-ads.mrs'
-    path: ./ruleset/category-ads.mrs
+    path: './ruleset/category-ads.mrs'
     interval: 86026  
+    path-in-bundle: 'geo/geosite/category-ads.mrs'    
   domob: {<<: *class-yaml, url: "https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Domob/Domob.yaml",path: ./ruleset/Domob.yaml}  
   hijacking: {<<: *class-yaml, url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Hijacking/Hijacking.yaml",path: ./ruleset/Hijacking.yaml}  
   miuiprivacy: {<<: *class-yaml, url: "https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/MIUIPrivacy/MIUIPrivacy.yaml",path: ./ruleset/MIUIPrivacy.yaml}  
@@ -536,92 +534,105 @@ rule-providers:
     behavior: domain
     format: mrs
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/spotify.mrs'
-    path: ./ruleset/meta-spotify.mrs
+    path: './ruleset/meta-spotify.mrs'
     interval: 86026
+    path-in-bundle: 'geo/geosite/meta-spotify.mrs'       
   Netflix:
     type: http
     behavior: domain
     format: mrs
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/netflix.mrs'
-    path: ./ruleset/meta-netflix.mrs
+    path: './ruleset/meta-netflix.mrs'
     interval: 85983
+    path-in-bundle: 'geo/geosite/meta-netflix.mrs'    
   Netflix_ip:
     type: http
     behavior: ipcidr
     format: mrs
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/netflix.mrs'
-    path: ./ruleset/meta-ip-netflix.mrs
+    path: './ruleset/meta-ip-netflix.mrs'
     interval: 85974
+    path-in-bundle: 'geo/geosite/meta-ip-netflix.mrs'    
   szkane-netflixip:
     type: http
     behavior: classical
     format: text
     url: 'https://fastly.jsdelivr.net/gh/szkane/ClashRuleSet@main/Clash/Ruleset/NetflixIP.list'
-    path: ./ruleset/szkane-netflixip.list
+    path: './ruleset/szkane-netflixip.list'
     interval: 89975
+    path-in-bundle: 'geo/geosite/szkane-netflixip.list'      
   YouTube:
     type: http
     behavior: domain
     format: mrs
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/youtube.mrs'
-    path: ./ruleset/meta-youtube.mrs
+    path: './ruleset/meta-youtube.mrs'
     interval: 85941
+    path-in-bundle: 'geo/geosite/meta-youtube.mrs'      
   TikTok:
     type: http
     behavior: classical
     format: yaml
-    url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Mihomo/TikTok.yaml"
-    path: ./ruleset/lanxu-TikTok.yaml
+    url: 'https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Mihomo/TikTok.yaml'
+    path: './ruleset/lanxu-TikTok.yaml'
     interval: 86400 
+    path-in-bundle: 'geo/geosite/lanxu-TikTok.yaml'     
   Twitter:
     type: http
     behavior: domain
     format: mrs
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/twitter.mrs'
-    path: ./ruleset/meta-twitter.mrs
+    path: './ruleset/meta-twitter.mrs'
     interval: 85680
+    path-in-bundle: 'geo/geosite/meta-twitter.mrs'      
   Twitter_ip:
     type: http
     behavior: ipcidr
     format: mrs
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/twitter.mrs'
-    path: ./ruleset/meta-ip-twitter.mrs
+    path: './ruleset/meta-ip-twitter.mrs'
     interval: 85736
+    path-in-bundle: 'geo/geosite/meta-ip-twitter.mrs'      
   Facebook:
     type: http
     behavior: domain
     format: mrs
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/facebook.mrs'
-    path: ./ruleset/facebook.mrs
+    path: './ruleset/facebook.mrs'
     interval: 85680
+    path-in-bundle: 'geo/geosite/facebook.mrs'     
   Facebook_ip:
     type: http
     behavior: ipcidr
     format: mrs
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/facebook.mrs'
-    path: ./ruleset/meta-ip-facebook.mrs
+    path: './ruleset/meta-ip-facebook.mrs'
     interval: 85855
+    path-in-bundle: 'geo/geosite/meta-ip-facebook.mrs'     
   instagram:
     type: http
     behavior: domain
     format: mrs
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/instagram.mrs'
-    path: ./ruleset/instagram.mrs
+    path: './ruleset/instagram.mrs'
     interval: 85680
+    path-in-bundle: 'geo/geosite/instagram.mrs'    
   whatsapp:
     type: http
     behavior: domain
     format: mrs
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/whatsapp.mrs'
-    path: ./ruleset/whatsapp.mrs
+    path: './ruleset/whatsapp.mrs'
     interval: 85680  
+    path-in-bundle: 'geo/geosite/whatsapp.mrs'    
   Disney:
     type: http
     behavior: domain
     format: mrs
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/disney.mrs'
-    path: ./ruleset/disney.mrs
+    path: './ruleset/disney.mrs'
     interval: 85553  
+    path-in-bundle: 'geo/geosite/disney.mrs'       
   AppleTV: {<<: *class-yaml, url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/AppleTV/AppleTV.yaml",path: ./ruleset/AppleTV.yaml}
   GlobalMedia: {<<: *class-yaml, url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/GlobalMedia/GlobalMedia_Classical_No_Resolve.yaml",path: ./ruleset/GlobalMedia.yaml}  
   abema:
@@ -629,43 +640,49 @@ rule-providers:
     behavior: domain
     format: mrs
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/abema.mrs'
-    path: ./ruleset/abema.mrs
+    path: './ruleset/abema.mrs'
     interval: 85553
+    path-in-bundle: 'geo/geosite/abema.mrs'    
   primevideo:
     type: http
     behavior: domain
     format: mrs
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/primevideo.mrs'
-    path: ./ruleset/primevideo.mrs
+    path: './ruleset/primevideo.mrs'
     interval: 85553  
+    path-in-bundle: 'geo/geosite/primevideo.mrs'    
   hulu:
     type: http
     behavior: domain
     format: mrs
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/hulu.mrs'
-    path: ./ruleset/hulu.mrs
-    interval: 85553    
+    path: './ruleset/hulu.mrs'
+    interval: 85553   
+    path-in-bundle: 'geo/geosite/hulu.mrs'    
   hbo:
     type: http
     behavior: domain
     format: mrs
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/hbo.mrs'
-    path: ./ruleset/hbo.mrs
+    path: './ruleset/hbo.mrs'
     interval: 85553    
+    path-in-bundle: 'geo/geosite/hbo.mrs'        
   twitch:
     type: http
     behavior: domain
     format: mrs
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/twitch.mrs'
-    path: ./ruleset/twitch.mrs
+    path: './ruleset/twitch.mrs'
     interval: 85553   
+    path-in-bundle: 'geo/geosite/twitch.mrs'    
   Telegram:
     type: http
     behavior: domain
     format: mrs
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/telegram.mrs'
-    path: ./ruleset/meta-telegram.mrs
+    path: './ruleset/meta-telegram.mrs'
     interval: 85644
+    path-in-bundle: 'geo/geosite/meta-telegram.mrs'     
 #实际作用：如果你的软路由系统或者客户端在出厂时就已经内置了一套离线规则数据库（Bundle），这行代码告诉内核：“如果一开机网络还没连通、无法从网上 url 下载时，你可以先去本地固件包的 geo/geosite/telegram.mrs 这个位置直接把离线版电报规则加载进来应急”，从而实现了零延迟开机启动，防止断网时软件报错。
   Telegram-IP: {<<: *mrs-ipcidr, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/telegram.mrs",path: ./ruleset/meta-ip-telegram.mrs}  
   Communication: {<<: *mrs-domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-communication.mrs",path: ./ruleset/category-communication.mrs}
@@ -676,30 +693,41 @@ rule-providers:
     behavior: domain
     format: mrs
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/line.mrs'
-    path: ./ruleset/meta-line.mrs
+    path: './ruleset/meta-line.mrs'
     interval: 85553
-  AI: {<<: *mrs-domain, url: "https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/domain/ai.mrs",path: ./ruleset/ai.mrs}
+    path-in-bundle: 'geo/geosite/meta-line.mrs'       
+  AI:
+    type: http
+    behavior: domain
+    format: mrs
+    url: 'https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/domain/ai.mrs'
+    path: './ruleset/ai.mrs'
+    interval: 85553
+    path-in-bundle: 'geo/geosite/meta/domain/ai.mrs'  
   gemini:
     type: http
     behavior: domain
     format: mrs
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/google-gemini.mrs'
-    path: ./ruleset/meta-google-gemini.mrs
+    path: './ruleset/meta-google-gemini.mrs'
     interval: 85553
+    path-in-bundle: 'geo/geosite/meta-google-gemini.mrs'    
   openai:
     type: http
     behavior: domain
     format: mrs
     url: 'https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/openai.mrs'
-    path: ./ruleset/meta-openai.mrs
+    path: './ruleset/meta-openai.mrs'
     interval: 85553
+    path-in-bundle: 'geo/geosite/meta-openai.mrs'     
   Steam:
     type: http
     behavior: domain
     format: mrs
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/steam.mrs'
-    path: ./ruleset/steam.mrs
-    interval: 85553    
+    path: './ruleset/steam.mrs'
+    interval: 85553 
+    path-in-bundle: 'geo/geosite/steam.mrs'      
   Nintendo:  {<<: *mrs-domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/nintendo.mrs",path: ./ruleset/nintendo.mrs}
   games-!cn: {<<: *mrs-domain, url: "https://gh-proxy.com/https://raw.githubusercontent.com/SHICHUNHUI88/rules/main/geo/geosite/category-games-!cn.mrs",path: ./ruleset/category-games-!cn.mrs}
   GamesGlobal: {<<: *mrs-domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-games-!cn.mrs",path: ./ruleset/category-games-!cn.mrs}
@@ -711,15 +739,17 @@ rule-providers:
     behavior: domain
     format: mrs
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/nintendo.mrs'
-    path: ./ruleset/nintendo.mrs
+    path: './ruleset/nintendo.mrs'
     interval: 85644
+    path-in-bundle: 'geo/geosite/nintendo.mrs'    
   xbox:
     type: http
     behavior: domain
     format: mrs
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/xbox.mrs'
-    path: ./ruleset/xbox.mrs
+    path: './ruleset/xbox.mrs'
     interval: 85644
+    path-in-bundle: 'geo/geosite/xbox.mrs'        
   rockstar: {<<: *class-yaml, url: "https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Rockstar/Rockstar.yaml",path: ./ruleset/Rockstar.yaml}
   riot: {<<: *class-yaml, url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Riot/Riot.yaml",path: ./ruleset/Riot.yaml}
   wildrift: {<<: *class-yaml, url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/WildRift/WildRift.yaml",path: ./ruleset/WildRift.yaml}
@@ -732,73 +762,77 @@ rule-providers:
     behavior: domain
     format: mrs
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/tencent@!cn.mrs'
-    path: ./ruleset/tencent@!cn.mrs
+    path: './ruleset/tencent@!cn.mrs'
     interval: 85644
+    path-in-bundle: 'geo/geosite/tencent@!cn.mrs'    
   category-games:
     type: http
     behavior: domain
     format: mrs
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-games.mrs'
-    path: ./ruleset/category-games.mrs
+    path: './ruleset/category-games.mrs'
     interval: 85644
-  
-  
-  
-  
-  
+    path-in-bundle: 'geo/geosite/category-games.mrs'     
   Google:
     type: http
     behavior: domain
     format: mrs
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/google.mrs'
-    path: ./ruleset/meta-google.mrs
+    path: './ruleset/meta-google.mrs'
     interval: 85894  
+    path-in-bundle: 'geo/geosite/meta-google.mrs'    
   Google-IP:
     type: http
     behavior: ipcidr
     format: mrs
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/google.mrs'
-    path: ./ruleset/meta-ip-google.mrs
+    path: './ruleset/meta-ip-google.mrs'
     interval: 85910
+    path-in-bundle: 'geo/geosite/meta-ip-google.mrs'    
   GoogleFCM:
     type: http
     behavior: classical
     url: 'https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/GoogleFCM/GoogleFCM.yaml'
-    path: ./ruleset/bm7-GoogleFCM.yaml
+    path: './ruleset/bm7-GoogleFCM.yaml'
     interval: 89423
+    path-in-bundle: 'geo/geosite/bm7-GoogleFCM.yaml'      
   Googledrive:
     type: http
     behavior: classical
     url: 'https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/GoogleDrive/GoogleDrive.yaml'
-    path: ./ruleset/bm7-GoogleDrive.yaml
+    path: './ruleset/bm7-GoogleDrive.yaml'
     interval: 88961
+    path-in-bundle: 'geo/geosite/bm7-GoogleDrive.yaml'     
   Googleearth:
     type: http
     behavior: classical
     url: 'https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/GoogleEarth/GoogleEarth.yaml'
-    path: ./ruleset/bm7-GoogleEarth.yaml
+    path: './ruleset/bm7-GoogleEarth.yaml'
     interval: 88959
+    path-in-bundle: 'geo/geosite/bm7-GoogleEarth.yaml'        
   Googlesearch:
     type: http
     behavior: classical
     url: 'https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/GoogleSearch/GoogleSearch.yaml'
-    path: ./ruleset/bm7-GoogleSearch.yaml
+    path: './ruleset/bm7-GoogleSearch.yaml'
     interval: 85942  
+    path-in-bundle: 'geo/geosite/bm7-GoogleSearch.yaml'         
   category-porn:
     type: http
     behavior: domain
     format: mrs
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-porn.mrs'
-    path: ./ruleset/category-porn
+    path: './ruleset/category-porn'
     interval: 86383   
+    path-in-bundle: 'geo/geosite/category-porn'      
   GitHub:
     type: http
     behavior: classical
     format: yaml
-    url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Mihomo/GitHub.yaml"
-    path: ./ruleset/lanxu-GitHub.yaml
+    url: 'https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Mihomo/GitHub.yaml'
+    path: './ruleset/lanxu-GitHub.yaml'
     interval: 86400  
-  
+    path-in-bundle: 'geo/geosite/lanxu-GitHub.yaml'  
   
   visa: {<<: *class-yaml, url: "https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/VISA/VISA.yaml",path: ./ruleset/bm7-VISA.yaml}
   stripe: {<<: *class-yaml, url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Stripe/Stripe.yaml",path: ./ruleset/bm7-Stripe.yaml}
@@ -811,94 +845,74 @@ rule-providers:
     type: http
     behavior: classical
     url: 'https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Cryptocurrency/Cryptocurrency.yaml'
-    path: ./ruleset/bm7-Cryptocurrency.yaml
+    path: './ruleset/bm7-Cryptocurrency.yaml'
     interval: 85594
+    path-in-bundle: 'geo/geosite/bm7-Cryptocurrency.yaml'       
   binance:
     type: http
     behavior: classical
     url: 'https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Binance/Binance.yaml'
-    path: ./ruleset/bm7-Binance.yaml
+    path: './ruleset/bm7-Binance.yaml'
     interval: 86779
+    path-in-bundle: 'geo/geosite/bm7-Binance.yaml'    
   szkane-web3:
     type: http
     behavior: classical
     format: text
     url: 'https://fastly.jsdelivr.net/gh/szkane/ClashRuleSet@main/Clash/Web3.list'
-    path: ./ruleset/szkane-web3.list
+    path: './ruleset/szkane-web3.list'
     interval: 89879
+    path-in-bundle: 'geo/geosite/szkane-web3.list'     
   onedrive:
     type: http
     behavior: domain
     format: mrs
     url: 'https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/onedrive.mrs'
-    path: ./ruleset/meta-onedrive.mrs
+    path: './ruleset/meta-onedrive.mrs'
     interval: 86314
+    path-in-bundle: 'geo/geosite/meta-onedrive.mrs'      
   microsoft:
     type: http
     behavior: domain
     format: mrs
     url: 'https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/microsoft.mrs'
-    path: ./ruleset/meta-microsoft.mrs
+    path: './ruleset/meta-microsoft.mrs'
     interval: 86308
+    path-in-bundle: 'geo/geosite/meta-microsoft.mrs'      
   microsoftedge:
     type: http
     behavior: classical
     url: 'https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/MicrosoftEdge/MicrosoftEdge.yaml'
-    path: ./ruleset/bm7-microsoftedge.yaml
+    path: './ruleset/bm7-microsoftedge.yaml'
     interval: 89155
+    path-in-bundle: 'geo/geosite/bm7-microsoftedge.yaml'    
   acc-microsoftapps:
     type: http
     behavior: classical
     url: 'https://fastly.jsdelivr.net/gh/Accademia/Additional_Rule_For_Clash@main/MicrosoftAPPs/MicrosoftAPPs.yaml'
-    path: ./ruleset/acc-microsoftapps.yaml
+    path: './ruleset/acc-microsoftapps.yaml'
     interval: 90160
+    path-in-bundle: 'geo/geosite/acc-microsoftapps.yaml'    
+    
   icloud: {<<: *mrs-domain, url: "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/icloud.mrs",path: ./ruleset/icloud.mrs}
   Apple: {<<: *mrs-domain, url: "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/apple.mrs",path: ./ruleset/apple.mrs}
   Applemusic: {<<: *class-yaml, url: "https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/AppleMusic/AppleMusic.yaml",path: ./ruleset/AppleMusic.yaml}
   Applestore: {<<: *class-yaml, url: "https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/AppStore/AppStore.yaml",path: ./ruleset/AppStore.yaml}
-  AppleFirmware: {<<: *class-yaml, url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/AppleFirmware/AppleFirmware.yaml",path: ./ruleset/AppleFirmware.yaml}    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-
-    
-    
-    
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
+  AppleFirmware: {<<: *class-yaml, url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/AppleFirmware/AppleFirmware.yaml",path: ./ruleset/AppleFirmware.yaml}     
+#-----------------------------------------    
   loyalsoldier-greatfire:     #节点选择
     type: http
     behavior: domain
     format: mrs
     url: 'https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/greatfire.mrs'
-    path: ./ruleset/meta-greatfire.mrs
+    path: './ruleset/meta-greatfire.mrs'
     interval: 90008    
+    path-in-bundle: 'geo/geosite/meta-greatfire.mrs'    
   cloudflare-ip: {<<: *mrs-ipcidr, url: "https://gh-proxy.com/https://raw.githubusercontent.com/SHICHUNHUI88/rules/main/geo/geoip/cloudflare.mrs",path: ./ruleset/cloudflare.mrs}
   cloudfront-ip: {<<: *mrs-ipcidr, url: "https://gh-proxy.com/https://raw.githubusercontent.com/SHICHUNHUI88/rules/main/geo/geoip/cloudfront.mrs",path: ./ruleset/cloudfront.mrs}
   fastly-ip: {<<: *mrs-ipcidr, url: "https://gh-proxy.com/https://raw.githubusercontent.com/SHICHUNHUI88/rules/main/geo/geoip/fastly.mrs",path: ./ruleset/fastly.mrs}    
   gfw: {<<: *mrs-domain, url: "https://gh-proxy.com/https://raw.githubusercontent.com/SHICHUNHUI88/rules/main/geo/geosite/gfw.mrs",path: ./ruleset/gfw.mrs}
-  
-  
-  
-  
+#--------------------
   games@cn_domain:          {<<: *Anchor_DN, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-games@cn.mrs"}
   cn!_domain:               {<<: *Anchor_DN, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-!cn.mrs"}
   bytedance:
@@ -906,133 +920,142 @@ rule-providers:
     behavior: domain
     format: mrs
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/bytedance.mrs'
-    path: ./ruleset/bytedance.mrs
+    path: './ruleset/bytedance.mrs'
     interval: 90033
+    path-in-bundle: 'geo/geosite/bytedance.mrs'    
   douyin:
     type: http
     behavior: domain
     format: mrs
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/douyin.mrs'
-    path: ./ruleset/douyin.mrs
+    path: './ruleset/douyin.mrs'
     interval: 85644 
+    path-in-bundle: 'geo/geosite/douyin.mrs'    
   bilibili: {<<: *mrs-domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/bilibili.mrs",path: ./ruleset/bilibili.mrs}
   xiaohongshu:
     type: http
     behavior: domain
     format: mrs
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/xiaohongshu.mrs'
-    path: ./ruleset/xiaohongshu.mrs
+    path: './ruleset/xiaohongshu.mrs'
     interval: 85644 
+    path-in-bundle: 'geo/geosite/xiaohongshu.mrs'     
   Alibaba: {<<: *mrs-domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/alibaba.mrs",path: ./ruleset/alibaba.mrs}
   Tencent: {<<: *mrs-domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/tencent.mrs",path: ./ruleset/tencent.mrs}
   AliPay:
     type: http
     behavior: classical
     format: yaml
-    url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Mihomo/AliPay.yaml"
-    path: ./ruleset/lanxu-AliPay.yaml
+    url: 'https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Mihomo/AliPay.yaml'
+    path: './ruleset/lanxu-AliPay.yaml'
     interval: 86400 
+    path-in-bundle: 'geo/geosite/lanxu-AliPay.yaml'    
   WeChat:
     type: http
     behavior: classical
     format: yaml
-    url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Mihomo/WeChat.yaml"
-    path: ./ruleset/lanxu-WeChat.yaml
+    url: 'https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Mihomo/WeChat.yaml'
+    path: './ruleset/lanxu-WeChat.yaml'
     interval: 86400  
+    path-in-bundle: 'geo/geosite/lanxu-WeChat.yaml'   
   greatfire: {<<: *mrs-domain, url: "https://gh-proxy.com/https://raw.githubusercontent.com/SHICHUNHUI88/rules/main/geo/geosite/greatfire.mrs",path: ./ruleset/greatfire.mrs}
   loyalsoldier-gfw:
     type: http
     behavior: domain
     format: mrs
     url: 'https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/gfw.mrs'
-    path: ./ruleset/meta-gfw.mrs
+    path: './ruleset/meta-gfw.mrs'
     interval: 90033
+    path-in-bundle: 'geo/geosite/eta-gfw.mrs'     
   geolocation-!cn: {<<: *mrs-domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/geolocation-!cn.mrs",path: ./ruleset/geolocation-!cn.mrs}
-    
-    
- 
- 
- 
- 
- 
- 
-#直连
+
+#直连--------------------------------
   ChinaMedia:
     type: http
     behavior: classical
     format: yaml
-    url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Mihomo/ChinaMedia.yaml"
-    path: ./ruleset/lanxu-ChinaMedia.yaml
-    interval: 86400    
+    url: 'https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Mihomo/ChinaMedia.yaml'
+    path: './ruleset/lanxu-ChinaMedia.yaml'
+    interval: 86400 
+    path-in-bundle: 'geo/geosite/lanxu-ChinaMedia.yaml'    
   NintendoCN: {<<: *mrs-domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/nintendo@cn.mrs",path: ./ruleset/nintendo@cn.mrs}
   acc-chinamax: {<<: *class-yaml, url: "https://fastly.jsdelivr.net/gh/Accademia/Additional_Rule_For_Clash@main/ChinaMax/ChinaMax.yaml",path: ./ruleset/ChinaMax.yaml}
   acc-aqara-cn: {<<: *class-yaml, url: "https://fastly.jsdelivr.net/gh/Accademia/Additional_Rule_For_Clash@main/Aqara/AqaraCN.yaml",path: ./ruleset/AqaraCN.yaml}
   acc-geo-d-asia-china: {<<: *class-yaml, url: "https://fastly.jsdelivr.net/gh/Accademia/Additional_Rule_For_Clash@main/GeoRouting_For_Domain/GeoRouting_Asia_China_ccTLD_Domain.yaml",path: ./ruleset/GeoRouting_Asia_China_ccTLD_Domain.yaml}
   acc-geo-ip-asia-china: {<<: *class-yaml, url: "https://fastly.jsdelivr.net/gh/Accademia/Additional_Rule_For_Clash@main/GeoRouting_For_IP/GeoRouting_Asia_China_GeoIP.yaml",path: ./ruleset/GeoRouting_Asia_China_GeoIP.yaml}  
+  
   geolocation-cn:
     type: http
     behavior: domain
     format: mrs
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/geolocation-cn.mrs'
-    path: ./ruleset/geolocation-cn.mrs
+    path: './ruleset/geolocation-cn.mrs'
     interval: 86543
+    path-in-bundle: 'geo/geosite/geolocation-cn.mrs' 
   lanxu-ChinaIPs:
     type: http
     behavior: classical
     format: yaml
-    url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Mihomo/ChinaIPs.yaml"
-    path: ./ruleset/lanxu-ChinaIPs.yaml
+    url: 'https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Mihomo/ChinaIPs.yaml'
+    path: './ruleset/lanxu-ChinaIPs.yaml'
     interval: 86400  
+    path-in-bundle: 'geo/geosite/lanxu-ChinaIPs.yaml' 
   lanxu-SteamCN:
     type: http
     behavior: classical
     format: yaml
-    url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Mihomo/SteamCN.yaml"
-    path: ./ruleset/lanxu-SteamCN.yaml
+    url: 'https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Mihomo/SteamCN.yaml'
+    path: './ruleset/lanxu-SteamCN.yaml'
     interval: 86400
+    path-in-bundle: 'geo/geosite/lanxu-SteamCN.yaml'
   steam@cn:
     type: http
     behavior: domain
     format: mrs
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/steam@cn.mrs'
-    path: ./ruleset/steam@cn.mrs
+    path: './ruleset/steam@cn.mrs'
     interval: 86543
+    path-in-bundle: 'geo/geosite/steam@cn.mrs'   
   xbox@cn:
     type: http
     behavior: domain
     format: mrs
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/xbox@cn.mrs'
-    path: ./ruleset/xbox@cn.mrs
+    path: './ruleset/xbox@cn.mrs'
     interval: 86543  
+    path-in-bundle: 'geo/geosite/xbox@cn.mrs'   
   apple-cn:
     type: http
     behavior: domain
     format: mrs
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/apple-cn.mrs'
-    path: ./ruleset/apple-cn.mrs
+    path: './ruleset/apple-cn.mrs'
     interval: 86543   
+    path-in-bundle: 'geo/geosite/apple-cn.mrs'  
   tencent-games:
     type: http
     behavior: domain
     format: mrs
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/tencent-games.mrs'
-    path: ./ruleset/tencent-games.mrs
+    path: './ruleset/tencent-games.mrs'
     interval: 86543    
+    path-in-bundle: 'geo/geosite/tencent-games.mrs'    
   riot@cn:
     type: http
     behavior: domain
     format: mrs
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/riot@cn.mrs'
-    path: ./ruleset/riot@cn.mrs
+    path: './ruleset/riot@cn.mrs'
     interval: 86543       
+    path-in-bundle: 'geo/geosite/riot@cn.mrs'    
   category-games@cn:
     type: http
     behavior: domain
     format: mrs
     url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-games@cn.mrs'
-    path: ./ruleset/category-games@cn.mrs
+    path: './ruleset/category-games@cn.mrs'
     interval: 86543     
-    
+    path-in-bundle: 'geo/geosite/category-games@cn.mrs'    
     
     
     
