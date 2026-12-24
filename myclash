@@ -72,7 +72,7 @@ proxy-providers:
   #自仓
   7: {<<: *Anchor_PR, url: 'https://raw.githubusercontent.com/zzzzz311/my-clash-config/refs/heads/main/liqun', override: {additional-prefix: 'G |'}, path: ./proxy_provider/provider7.yaml}
   8: {<<: *Anchor_PR, url: 'https://gh-proxy.com/raw.githubusercontent.com/ssrsub/ssr/master/clash.yaml', override: {additional-prefix: 'H |'}, path: ./proxy_provider/provider8.yaml}  
-  9: {<<: *Anchor_PR, url: 'https://node.zyfx6.com/clash?token=16346d60ee1644c8', override: {additional-prefix: 'I |'}, path: ./proxy_provider/provider9.yaml}
+  9: {<<: *Anchor_PR, url: 'https://106.14.167.107:1443/api/v1/client/subscribe?token=d64663ebb0357e73c463266a40d543e9', override: {additional-prefix: 'I |'}, path: ./proxy_provider/provider9.yaml}
 
 
 
