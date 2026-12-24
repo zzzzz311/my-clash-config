@@ -20,7 +20,7 @@ Anchor_PR: &Anchor_PR {type: http, interval: 86400, proxy: DIRECT, health-check:
 # ══ 出站锚点 ══
 Anchor_PG: &Anchor_PG {type: select, proxies: ["♻️自动选择","🎯直连"]}
 Anchor_OP: &Anchor_OP {type: select, proxies: ["🚀节点选择","♻️自动选择", "🇯🇵 日本自动", "🇰🇷 韩国自动", "🇸🇬 新加坡自动", "🇺🇸 美国自动", "🇪🇺 欧洲自动","🇹🇭 泰国自动","🇮🇩 印度尼西亚自动","🇻🇳 越南自动","🇮🇳 印度自动","🇲🇾 马来西亚自动","🇦🇺 澳大利亚自动","🇵🇭 菲律宾自动","🇹🇷 土耳其自动", "🎯直连"]}
-Anchor_LD: &Anchor_LD {type: select, proxies: ["🎯直连", "🇯🇵 日本自动", "🇰🇷 韩国自动", "🇸🇬 新加坡自动", "🇺🇸 美国自动", "🇪🇺 欧洲自动","🇹🇭 泰国自动","🇮🇩 印度尼西亚自动","🇻🇳 越南自动","🇮🇳 印度自动","🇲🇾 马来西亚自动","🇦🇺 澳大利亚自动","🇵🇭 菲律宾自动","🇹🇷 土耳其自动", "🚀节点选择"]}
+Anchor_LD: &Anchor_LD {type: select, proxies: ["🎯直连","🚀节点选择","🇯🇵 日本自动", "🇰🇷 韩国自动", "🇸🇬 新加坡自动", "🇺🇸 美国自动", "🇪🇺 欧洲自动","🇹🇭 泰国自动","🇮🇩 印度尼西亚自动","🇻🇳 越南自动","🇮🇳 印度自动","🇲🇾 马来西亚自动","🇦🇺 澳大利亚自动","🇵🇭 菲律宾自动","🇹🇷 土耳其自动"]}
 Anchor_DR: &Anchor_DR {type: select, proxies: [DIRECT], hidden: true}  #直连
 
 Anchor_dy: &Anchor_dy {type: select, proxies: ["🎯直连", "🚀节点选择"]}  #抖音小红书
