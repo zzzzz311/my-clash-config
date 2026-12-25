@@ -68,7 +68,7 @@ proxy-providers:
   #利群
   4: {<<: *Anchor_PR, url: 'https://n8rqmwv3tlodu2jk.lancelot.indevs.in/c/?token=@liqunchannel-gp-qf83x5jwvkhmzedl', override: {additional-prefix: 'D |'}, path: ./proxy_provider/provider4.yaml}
   5: {<<: *Anchor_PR, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/snakem982/proxypool/main/source/clash-meta-2.yaml', override: {additional-prefix: 'E |'}, path: ./proxy_provider/provider5.yaml}
-  #6: {<<: *Anchor_PR, url: 'https://106.14.167.107:1443/api/v1/client/subscribe?token=d64663ebb0357e73c463266a40d543e9', override: {additional-prefix: 'F |'}, path: ./proxy_provider/provider6.yaml}
+  6: {<<: *Anchor_PR, url: 'https://csproject-4lh.pages.dev/sub?token=69f51af944f4a75aaaa8613b1e80e31b', override: {additional-prefix: 'F |'}, path: ./proxy_provider/provider6.yaml}
   #白嫖
   #自仓
   7: {<<: *Anchor_PR, url: 'https://raw.githubusercontent.com/zzzzz311/my-clash-config/refs/heads/main/liqun', override: {additional-prefix: 'G |'}, path: ./proxy_provider/provider7.yaml}
