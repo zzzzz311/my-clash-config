@@ -75,7 +75,7 @@ proxy-providers:
   #9: {<<: *Anchor_PR, url: 'https://www.youzizi.top/kipfel/v1?token=ec663fc648f6ced550440066abc713b3', override: {additional-prefix: 'I |'}, path: ./proxy_provider/provider9.yaml}
    #白嫖
   #10: {<<: *Anchor_PR, url: 'https://jcdn.ufkderus.eu.org/jccdn/o7fct59jh44kx7dceyyc', override: {additional-prefix: 'J |'}, path: ./proxy_provider/provider10.yaml}
-
+#
 
 # ══ 基础配置 ══
 mode: rule                                                                # 工作模式  rule（规则模式）/ global（全局模式）/ direct（直连模式）
