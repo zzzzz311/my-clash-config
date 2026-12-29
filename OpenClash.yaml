@@ -61,20 +61,9 @@ Anchor_AU: &Anchor_AU '^(?i)(?=.*(澳洲|澳大利亚|悉尼|墨尔本|布里斯
 
 proxy-providers:
 #  机场名: {<<: *Anchor_PR, url: '订阅链接', override: {additional-prefix: '[机场名] '}}
-  1: {<<: *Anchor_PR, url: 'https://gh-proxy.com/raw.githubusercontent.com/Ruk1ng001/freeSub/main/clash.yaml', override: {additional-prefix: 'A |'}, path: ./proxy_provider/provider1.yaml}
   2: {<<: *Anchor_PR, url: 'https://sub.maflya.com/?target=clash', override: {additional-prefix: 'B |'}, path: ./proxy_provider/provider2.yaml}
-  3: {<<: *Anchor_PR, url: 'https://raw.githubusercontent.com/zhangkaiitugithub/passcro/main/meta.yaml', override: {additional-prefix: 'C |'}, path: ./proxy_provider/provider3.yaml}
-  #利群
   4: {<<: *Anchor_PR, url: 'https://n8rqmwv3tlodu2jk.lancelot.indevs.in/c/?token=@liqunchannel-gp-qf83x5jwvkhmzedl', override: {additional-prefix: 'D |'}, path: ./proxy_provider/provider4.yaml}
-  5: {<<: *Anchor_PR, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/snakem982/proxypool/main/source/clash-meta-2.yaml', override: {additional-prefix: 'E |'}, path: ./proxy_provider/provider5.yaml}
-  #6: {<<: *Anchor_PR, url: 'https://csproject-4lh.pages.dev/sub?token=69f51af944f4a75aaaa8613b1e80e31b', override: {additional-prefix: 'F |'}, path: ./proxy_provider/provider6.yaml}
-  #my
-  #自仓
-  7: {<<: *Anchor_PR, url: 'https://raw.githubusercontent.com/zzzzz311/my-clash-config/refs/heads/main/liqun', override: {additional-prefix: 'G |'}, path: ./proxy_provider/provider7.yaml}
-  8: {<<: *Anchor_PR, url: 'https://gh-proxy.com/raw.githubusercontent.com/ssrsub/ssr/master/clash.yaml', override: {additional-prefix: 'H |'}, path: ./proxy_provider/provider8.yaml}  
-  #9: {<<: *Anchor_PR, url: 'https://www.youzizi.top/kipfel/v1?token=ec663fc648f6ced550440066abc713b3', override: {additional-prefix: 'I |'}, path: ./proxy_provider/provider9.yaml}
-   #白嫖
-  #10: {<<: *Anchor_PR, url: 'https://jcdn.ufkderus.eu.org/jccdn/o7fct59jh44kx7dceyyc', override: {additional-prefix: 'J |'}, path: ./proxy_provider/provider10.yaml}
+
 
 # ══ 基础配置 ══
 mode: rule                                                                # 工作模式  rule（规则模式）/ global（全局模式）/ direct（直连模式）
